@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>币联CoinLink App原型 (操盘手详情页Pro版 V24)</title>
+    <title>币联CoinLink App原型V1.0</title>
     <!-- 引入外部库 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -11,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- 内部CSS样式 -->
     <style>
         body {
@@ -24,17 +25,19 @@
             padding-top: 2rem;
             padding-bottom: 2rem;
         }
+
         .phone-container {
             width: 375px;
             height: 812px;
             background-color: #ffffff;
             border-radius: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             position: relative;
             display: flex;
             flex-direction: column;
         }
+
         .screen {
             display: flex;
             flex-direction: column;
@@ -46,9 +49,11 @@
             left: 0;
             transition: opacity 0.3s;
         }
+
         .hidden {
             display: none !important;
         }
+
         .status-bar {
             height: 44px;
             display: flex;
@@ -60,10 +65,12 @@
             color: #1f2937;
             flex-shrink: 0;
         }
+
         .main-content {
             flex-grow: 1;
             overflow-y: auto;
         }
+
         .page-header {
             padding: 16px;
             display: flex;
@@ -75,10 +82,12 @@
             border-bottom: 1px solid #e5e7eb;
             flex-shrink: 0;
         }
+
         .page-header h1 {
             font-size: 18px;
             font-weight: 600;
         }
+
         .back-button {
             position: absolute;
             left: 16px;
@@ -86,14 +95,22 @@
             transform: translateY(-50%);
             cursor: pointer;
         }
+
         .action-button-container {
             padding: 1rem;
             background-color: #fff;
             border-top: 1px solid #e5e7eb;
             z-index: 101;
         }
-        .main-content.with-action-btn { padding-bottom: 90px; }
-        #screen-login .main-content { padding: 2rem; }
+
+        .main-content.with-action-btn {
+            padding-bottom: 90px;
+        }
+
+        #screen-login .main-content {
+            padding: 2rem;
+        }
+
         .bottom-nav {
             position: absolute;
             bottom: 0;
@@ -108,578 +125,1758 @@
             padding-top: 10px;
             z-index: 100;
         }
-        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: #6b7280; cursor: pointer; }
-        .nav-item.active { color: #3b82f6; }
-        .nav-item svg { margin-bottom: 4px; }
-        input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; background: #e5e7eb; border-radius: 5px; outline: none; opacity: 0.7; transition: opacity .2s; }
-        input[type=range]:hover { opacity: 1; }
-        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: #3b82f6; border-radius: 50%; cursor: pointer; }
-        input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: #3b82f6; border-radius: 50%; cursor: pointer; }
-        .filter-btn { transition: background-color 0.2s, color 0.2s; }
-        .font-handwritten { font-family: 'Comic Sans MS', 'Bradley Hand', cursive; }
-        .trader-detail-tab.active { border-bottom-width: 2px; border-color: #3b82f6; color: #3b82f6; }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #3b82f6;
+        }
+
+        .nav-item svg {
+            margin-bottom: 4px;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+        }
+
+        input[type=range]:hover {
+            opacity: 1;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .font-handwritten {
+            font-family: 'Comic Sans MS', 'Bradley Hand', cursive;
+        }
+
+        .trader-detail-tab.active {
+            border-bottom-width: 2px;
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .tab-button {
+            padding: 8px 12px;
+            border-bottom: 3px solid transparent;
+            color: #6b7280;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .tab-button.active {
+            border-bottom-color: #3b82f6;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
     </style>
 </head>
+
 <body>
 
-<!-- 计算器模板 -->
-<template id="calculator-template">
-    <div class="calculator-instance bg-white p-4 rounded-2xl shadow-sm">
-        <h3 class="font-semibold text-gray-800 mb-4">投资收益测算</h3>
-        <div class="space-y-4">
-            <div><label class="text-sm font-medium text-gray-700">投资金额 (USDT)</label><input type="number" class="investment-amount-input mt-1 w-full p-2 border border-gray-300 rounded-lg text-lg" placeholder="输入金额，如 10000" value="10000"></div>
-            <div><div class="flex justify-between items-center mb-1"><label class="text-sm font-medium text-gray-700">稳健型比例</label><span class="conservative-value-display text-sm font-semibold text-green-700">50%</span></div><input type="range" class="conservative-ratio-slider" min="0" max="100" value="50"></div>
-            <div><div class="flex justify-between items-center mb-1"><label class="text-sm font-medium text-gray-700">平衡型比例</label><span class="balanced-value-display text-sm font-semibold text-blue-700">30%</span></div><input type="range" class="balanced-ratio-slider" min="0" max="100" value="30"></div>
-            <div><div class="flex justify-between items-center mb-1"><label class="text-sm font-medium text-gray-700">激进型比例</label><span class="aggressive-value-display text-sm font-semibold text-red-700">20%</span></div><input type="range" class="aggressive-ratio-slider" min="0" max="100" value="20"></div>
-        </div>
-        <div class="mt-6 pt-4 border-t space-y-3">
-            <div class="flex justify-between text-sm"><span class="text-gray-600">预计年化收益</span><strong class="estimated-return-display text-lg text-gray-800">0.00 USDT</strong></div>
-            <div class="flex justify-between text-sm"><span class="text-gray-600">个人预计收益</span><strong class="user-profit-display text-lg text-green-600">0.00 USDT</strong></div>
-            <div class="flex justify-between text-sm"><span class="text-gray-600">平台预计分红 (30%)</span><strong class="platform-profit-display text-gray-800">0.00 USDT</strong></div>
-            <div class="flex justify-between text-sm"><span class="text-gray-600">预计个人年化率</span><strong class="annualized-rate-display text-lg text-blue-600">0.0%</strong></div>
-        </div>
-    </div>
-</template>
-
-<!-- 手机App容器 -->
-<div class="phone-container">
-
-    <!-- 屏幕1: 登录页 -->
-    <div id="screen-login" class="screen bg-white">
-        <div class="main-content flex flex-col justify-center">
-            <div class="text-center mb-12"><h1 class="text-3xl font-bold text-gray-900">币联 CoinLink</h1><p class="text-gray-500 mt-2">安全、透明、合规的资产增值服务平台</p></div>
-            <div class="space-y-6">
-                <div><label for="phone" class="text-sm font-medium text-gray-700">手机号</label><div class="mt-1 relative rounded-lg shadow-sm"><div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i data-lucide="smartphone" class="h-5 w-5 text-gray-400"></i></div><input type="tel" name="phone" id="phone" class="block w-full rounded-lg border-gray-300 pl-10 p-3 focus:border-blue-500 focus:ring-blue-500" placeholder="+86 123 4567 8901"></div></div>
-                <div><label for="code" class="text-sm font-medium text-gray-700">验证码</label><div class="mt-1 flex rounded-lg shadow-sm"><div class="relative flex flex-grow items-stretch focus-within:z-10"><div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i data-lucide="key-round" class="h-5 w-5 text-gray-400"></i></div><input type="text" name="code" id="code" class="block w-full rounded-none rounded-l-lg border-gray-300 pl-10 p-3 focus:border-blue-500 focus:ring-blue-500" placeholder="请输入验证码"></div><button type="button" class="relative -ml-px inline-flex items-center space-x-2 rounded-r-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-200"><span>获取验证码</span></button></div></div>
+    <!-- 计算器模板 -->
+    <template id="calculator-template">
+        <div class="calculator-instance bg-white p-4 rounded-2xl shadow-sm">
+            <h3 class="font-semibold text-gray-800 mb-4">投资收益测算</h3>
+            <div class="space-y-4">
+                <div><label class="text-sm font-medium text-gray-700">投资金额 (USDT)</label><input type="number"
+                        class="investment-amount-input mt-1 w-full p-2 border border-gray-300 rounded-lg text-lg"
+                        placeholder="输入金额，如 50000" value="500000"></div>
+                <div>
+                    <div class="flex justify-between items-center mb-1"><label
+                            class="text-sm font-medium text-gray-700">稳健型比例</label><span
+                            class="conservative-value-display text-sm font-semibold text-green-700">30%</span></div>
+                    <input type="range" class="conservative-ratio-slider" min="0" max="100" value="30">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1"><label
+                            class="text-sm font-medium text-gray-700">平衡型比例</label><span
+                            class="balanced-value-display text-sm font-semibold text-blue-700">40%</span></div><input
+                        type="range" class="balanced-ratio-slider" min="0" max="100" value="40">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1"><label
+                            class="text-sm font-medium text-gray-700">激进型比例</label><span
+                            class="aggressive-value-display text-sm font-semibold text-red-700">30%</span></div><input
+                        type="range" class="aggressive-ratio-slider" min="0" max="100" value="30">
+                </div>
             </div>
-            <div class="mt-8"><button id="login-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200">登录 / 注册</button></div>
-            <p class="mt-6 text-xs text-center text-gray-400">登录即代表您同意《用户协议》和《隐私政策》</p>
+            <div class="mt-6 pt-4 border-t space-y-3">
+                <div class="flex justify-between text-sm"><span class="text-gray-600">预计年化收益</span><strong
+                        class="estimated-return-display text-lg text-gray-800">0.00 USDT</strong></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">个人预计收益</span><strong
+                        class="user-profit-display text-lg text-green-600">0.00 USDT</strong></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">平台预计分红 (30%)</span><strong
+                        class="platform-profit-display text-gray-800">0.00 USDT</strong></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">预计个人年化率</span><strong
+                        class="annualized-rate-display text-lg text-blue-600">0.0%</strong></div>
+            </div>
         </div>
-    </div>
-    
-    <!-- 屏幕2: 资产页 -->
-    <div id="screen-assets" class="screen hidden">
-        <div class="status-bar"><span>9:41</span><div><i data-lucide="bar-chart-2" class="inline-block h-4 w-4"></i><i data-lucide="wifi" class="inline-block h-4 w-4"></i><i data-lucide="battery-full" class="inline-block h-4 w-4"></i></div></div>
-        <div class="main-content p-4">
-            <div class="bg-white p-6 rounded-2xl shadow-sm"><p class="text-sm text-gray-500">总资产 (USDT)</p><p class="text-4xl font-bold text-gray-800 mt-2">175,842.55</p><div class="mt-2 flex items-center text-green-600"><i data-lucide="trending-up" class="h-5 w-5 mr-1"></i><span class="font-semibold">+2,150.30 (24h)</span></div><p class="text-xs text-gray-400 mt-4">委托中资产: 50,000.00 USDT</p></div>
-            <div class="mt-6 bg-white p-4 rounded-2xl shadow-sm"><h3 class="font-semibold text-gray-700 mb-4">收益曲线 (30日)</h3><div class="h-48 w-full"><svg width="100%" height="100%" viewBox="0 0 300 150" preserveAspectRatio="none"><path d="M 0 120 C 30 100, 60 40, 90 60 C 120 80, 150 110, 180 90 C 210 70, 240 20, 270 50 L 300 30" fill="none" stroke="#3b82f6" stroke-width="2"/><path d="M 0 120 C 30 100, 60 40, 90 60 C 120 80, 150 110, 180 90 C 210 70, 240 20, 270 50 L 300 30 L 300 150 L 0 150 Z" fill="url(#grad)" /><defs><linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:rgba(59, 130, 246, 0.2)" /><stop offset="100%" style="stop-color:rgba(59, 130, 246, 0)" /></linearGradient></defs></svg></div></div>
-            <div class="mt-6"><h3 class="font-semibold text-gray-700 mb-2 px-2">交易所资产</h3><div class="space-y-3"><div class="bg-white p-4 rounded-xl shadow-sm flex items-center"><img src="https://placehold.co/40x40/F7931A/FFFFFF?text=B" class="rounded-full" alt="Binance Logo"><div class="ml-4 flex-grow"><p class="font-semibold">币安</p><p class="text-xs text-gray-500">API Key 已绑定</p></div><p class="font-bold text-lg">82,109.12 USDT</p></div><div class="bg-white p-4 rounded-xl shadow-sm flex items-center"><img src="https://placehold.co/40x40/222222/FFFFFF?text=O" class="rounded-full" alt="OKX Logo"><div class="ml-4 flex-grow"><p class="font-semibold">欧易 OKX</p><p class="text-xs text-gray-500">API Key 已绑定</p></div><p class="font-bold text-lg">43,733.43 USDT</p></div></div></div>
-            <div class="mt-6"><h3 class="font-semibold text-gray-700 mb-2 px-2">交易明细</h3><div class="space-y-3"><div class="bg-white p-4 rounded-xl shadow-sm"><div class="flex justify-between items-center"><div><span class="font-bold text-green-600">买入</span><span class="font-semibold ml-2">BTC/USDT</span></div><div class="text-right"><p class="font-semibold">0.5 BTC</p><p class="text-xs text-gray-500">@ 68,500.00</p></div></div><div class="text-xs text-gray-400 mt-2 flex justify-between items-center border-t pt-2 mt-2"><span>操盘手: Alpha Trader</span><span>刚刚</span></div></div><div class="bg-white p-4 rounded-xl shadow-sm"><div class="flex justify-between items-center"><div><span class="font-bold text-red-600">卖出</span><span class="font-semibold ml-2">ETH/USDT</span></div><div class="text-right"><p class="font-semibold">5 ETH</p><p class="text-xs text-gray-500">@ 3,550.00</p></div></div><div class="text-xs text-gray-400 mt-2 flex justify-between items-center border-t pt-2 mt-2"><span>操盘手: Alpha Trader</span><span>5小时前</span></div></div></div></div>
-            <div class="h-24"></div>
+    </template>
+
+    <!-- 手机App容器 -->
+    <div class="phone-container">
+
+        <!-- 屏幕1: 登录页 -->
+        <div id="screen-login" class="screen bg-white">
+            <div class="main-content flex flex-col justify-center">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl font-bold text-gray-900">币联 CoinLink</h1>
+                    <p class="text-gray-500 mt-2">安全、透明、合规的资产增值服务平台</p>
+                </div>
+                <div class="space-y-6">
+                    <div><label for="phone" class="text-sm font-medium text-gray-700">手机号</label>
+                        <div class="mt-1 relative rounded-lg shadow-sm">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i
+                                    data-lucide="smartphone" class="h-5 w-5 text-gray-400"></i></div><input type="tel"
+                                name="phone" id="phone"
+                                class="block w-full rounded-lg border-gray-300 pl-10 p-3 focus:border-blue-500 focus:ring-blue-500"
+                                placeholder="+86 123 4567 8901">
+                        </div>
+                    </div>
+                    <div><label for="code" class="text-sm font-medium text-gray-700">验证码</label>
+                        <div class="mt-1 flex rounded-lg shadow-sm">
+                            <div class="relative flex flex-grow items-stretch focus-within:z-10">
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i
+                                        data-lucide="key-round" class="h-5 w-5 text-gray-400"></i></div><input
+                                    type="text" name="code" id="code"
+                                    class="block w-full rounded-none rounded-l-lg border-gray-300 pl-10 p-3 focus:border-blue-500 focus:ring-blue-500"
+                                    placeholder="请输入验证码">
+                            </div><button type="button"
+                                class="relative -ml-px inline-flex items-center space-x-2 rounded-r-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-200"><span>获取验证码</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8"><button id="login-button"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200">登录
+                        </button></div>
+                <p class="mt-6 text-xs text-center text-gray-400">未注册的手机号将自动注册。勾选即代表您同意并接受《服务协议》与《隐私政策》</p>
+            </div>
         </div>
-    </div>
-    
-    <!-- 屏幕3: 操盘手广场页 -->
-    <div id="screen-traders" class="screen hidden">
-        <div class="page-header"><h1>操盘手广场</h1></div>
-        <div class="main-content p-4">
-            <div class="mb-4 flex space-x-2 p-1 bg-gray-100 rounded-full"><button class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="all" onclick="filterTraders('all')">全部</button><button class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="conservative" onclick="filterTraders('conservative')">稳健型</button><button class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="balanced" onclick="filterTraders('balanced')">平衡型</button><button class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="aggressive" onclick="filterTraders('aggressive')">激进型</button></div>
-            <div id="trader-list-container" class="space-y-4">
-                <div class="trader-card conservative bg-white p-4 rounded-2xl shadow-sm cursor-pointer" onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');"><div class="flex items-center mb-4"><img src="https://placehold.co/48x48/16A34A/FFFFFF?text=A" class="rounded-full" alt="Alpha Trader"><div class="ml-4"><p class="font-bold text-lg">Alpha Trader</p><div class="flex items-center mt-1 space-x-2"><span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe: 2.1</span></div></div></div><div class="grid grid-cols-3 gap-4 text-center"><div><p class="text-sm text-gray-500">历史收益</p><p class="font-semibold text-green-600 text-lg">+88%</p></div><div><p class="text-sm text-gray-500">最大回撤</p><p class="font-semibold text-gray-800 text-lg">7.5%</p></div><div><p class="text-sm text-gray-500">AUM</p><p class="font-semibold text-gray-800 text-lg">2.1M</p></div></div></div>
-                <div class="trader-card conservative bg-white p-4 rounded-2xl shadow-sm cursor-pointer" onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');"><div class="flex items-center mb-4"><img src="https://placehold.co/48x48/15803D/FFFFFF?text=S" class="rounded-full" alt="Stable Growth"><div class="ml-4"><p class="font-bold text-lg">Stable Growth</p><div class="flex items-center mt-1 space-x-2"><span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe: 1.9</span></div></div></div><div class="grid grid-cols-3 gap-4 text-center"><div><p class="text-sm text-gray-500">历史收益</p><p class="font-semibold text-green-600 text-lg">+65%</p></div><div><p class="text-sm text-gray-500">最大回撤</p><p class="font-semibold text-gray-800 text-lg">5.2%</p></div><div><p class="text-sm text-gray-500">AUM</p><p class="font-semibold text-gray-800 text-lg">5.8M</p></div></div></div>
-                <div class="trader-card balanced bg-white p-4 rounded-2xl shadow-sm cursor-pointer" onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');"><div class="flex items-center mb-4"><img src="https://placehold.co/48x48/2563EB/FFFFFF?text=D" class="rounded-full" alt="Delta Moderate"><div class="ml-4"><p class="font-bold text-lg">Delta Moderate</p><div class="flex items-center mt-1 space-x-2"><span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">平衡型</span><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe: 2.8</span></div></div></div><div class="grid grid-cols-3 gap-4 text-center"><div><p class="text-sm text-gray-500">历史收益</p><p class="font-semibold text-green-600 text-lg">+180%</p></div><div><p class="text-sm text-gray-500">最大回撤</p><p class="font-semibold text-gray-800 text-lg">14.0%</p></div><div><p class="text-sm text-gray-500">AUM</p><p class="font-semibold text-gray-800 text-lg">1.2M</p></div></div></div>
-                <div class="trader-card aggressive bg-white p-4 rounded-2xl shadow-sm cursor-pointer" onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');"><div class="flex items-center mb-4"><img src="https://placehold.co/48x48/DC2626/FFFFFF?text=B" class="rounded-full" alt="Beta Quant"><div class="ml-4"><p class="font-bold text-lg">Beta Quant</p><div class="flex items-center mt-1 space-x-2"><span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">激进型</span><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe: 3.5</span></div></div></div><div class="grid grid-cols-3 gap-4 text-center"><div><p class="text-sm text-gray-500">历史收益</p><p class="font-semibold text-green-600 text-lg">+350%</p></div><div><p class="text-sm text-gray-500">最大回撤</p><p class="font-semibold text-gray-800 text-lg">25.0%</p></div><div><p class="text-sm text-gray-500">AUM</p><p class="font-semibold text-gray-800 text-lg">800K</p></div></div></div>
+
+        <!-- 屏幕2: 资产页 -->
+        <div id="screen-assets" class="screen hidden">
+            <div class="status-bar"><span>9:41</span>
+                <div><i data-lucide="bar-chart-2" class="inline-block h-4 w-4"></i><i data-lucide="wifi"
+                        class="inline-block h-4 w-4"></i><i data-lucide="battery-full" class="inline-block h-4 w-4"></i>
+                </div>
+            </div>
+            <div class="main-content p-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <p class="text-sm text-gray-500">总资产 (USDT)</p>
+                    <p class="text-4xl font-bold text-gray-800 mt-2">175,842.55</p>
+                    <div class="mt-2 flex items-center text-green-600"><i data-lucide="trending-up"
+                            class="h-5 w-5 mr-1"></i><span class="font-semibold">+2,150.30 (24h)</span></div>
+                    <p class="text-xs text-gray-400 mt-4">委托中资产: 50,000.00 USDT</p>
+                </div>
+                <div class="mt-6 bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-700 mb-4">收益曲线 (30日)</h3>
+                    <div class="h-48 w-full"><svg width="100%" height="100%" viewBox="0 0 300 150"
+                            preserveAspectRatio="none">
+                            <path
+                                d="M 0 120 C 30 100, 60 40, 90 60 C 120 80, 150 110, 180 90 C 210 70, 240 20, 270 50 L 300 30"
+                                fill="none" stroke="#3b82f6" stroke-width="2" />
+                            <path
+                                d="M 0 120 C 30 100, 60 40, 90 60 C 120 80, 150 110, 180 90 C 210 70, 240 20, 270 50 L 300 30 L 300 150 L 0 150 Z"
+                                fill="url(#grad)" />
+                            <defs>
+                                <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:rgba(59, 130, 246, 0.2)" />
+                                    <stop offset="100%" style="stop-color:rgba(59, 130, 246, 0)" />
+                                </linearGradient>
+                            </defs>
+                        </svg></div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="font-semibold text-gray-700 mb-2 px-2">交易所资产</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center"><img
+                                src="https://placehold.co/40x40/F7931A/FFFFFF?text=B" class="rounded-full"
+                                alt="Binance Logo">
+                            <div class="ml-4 flex-grow">
+                                <p class="font-semibold">币安</p>
+                                <p class="text-xs text-gray-500">API Key 已绑定</p>
+                            </div>
+                            <p class="font-bold text-lg">82,109.12 USDT</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center"><img
+                                src="https://placehold.co/40x40/222222/FFFFFF?text=O" class="rounded-full"
+                                alt="OKX Logo">
+                            <div class="ml-4 flex-grow">
+                                <p class="font-semibold">欧易 OKX</p>
+                                <p class="text-xs text-gray-500">API Key 已绑定</p>
+                            </div>
+                            <p class="font-bold text-lg">43,733.43 USDT</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="font-semibold text-gray-700 mb-2 px-2">交易明细</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-xl shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <div><span class="font-bold text-green-600">买入</span><span
+                                        class="font-semibold ml-2">BTC/USDT</span></div>
+                                <div class="text-right">
+                                    <p class="font-semibold">0.5 BTC</p>
+                                    <p class="text-xs text-gray-500">@ 68,500.00</p>
+                                </div>
+                            </div>
+                            <div
+                                class="text-xs text-gray-400 mt-2 flex justify-between items-center border-t pt-2 mt-2">
+                                <span>操盘手: Alpha Trader</span><span>刚刚</span></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <div><span class="font-bold text-red-600">卖出</span><span
+                                        class="font-semibold ml-2">ETH/USDT</span></div>
+                                <div class="text-right">
+                                    <p class="font-semibold">5 ETH</p>
+                                    <p class="text-xs text-gray-500">@ 3,550.00</p>
+                                </div>
+                            </div>
+                            <div
+                                class="text-xs text-gray-400 mt-2 flex justify-between items-center border-t pt-2 mt-2">
+                                <span>操盘手: Alpha Trader</span><span>5小时前</span></div>
+                        </div>
+                    </div>
+                </div>
                 <div class="h-24"></div>
             </div>
         </div>
-    </div>
-    
-    <!-- ================================================================== -->
-    <!-- 屏幕4: 操盘手详情页 (V24 已全面优化此部分) -->
-    <!-- ================================================================== -->
-    <div id="screen-trader-detail" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="navigate('traders')"><i data-lucide="arrow-left"></i></div><h1>操盘手详情</h1></div>
-        <div class="main-content with-action-btn pb-4">
-            <!-- 头部信息 -->
-            <div class="p-4 bg-white">
-                <div class="flex items-center mb-4">
-                    <img src="https://placehold.co/64x64/16A34A/FFFFFF?text=A" class="rounded-full" alt="Trader Avatar">
-                    <div class="ml-4">
-                        <p class="font-bold text-xl">Alpha Trader</p>
-                        <div class="flex items-center mt-1 space-x-2">
-                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span>
-                            <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full flex items-center"><i data-lucide="users" class="w-3 h-3 mr-1"></i>2,158 人跟单</span>
+
+        <!-- 屏幕3: 操盘手广场页 -->
+        <div id="screen-traders" class="screen hidden">
+            <div class="page-header">
+                <h1>操盘手广场</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="mb-4 flex space-x-2 p-1 bg-gray-100 rounded-full"><button
+                        class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="all"
+                        onclick="filterTraders('all')">全部</button><button
+                        class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="conservative"
+                        onclick="filterTraders('conservative')">稳健型</button><button
+                        class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="balanced"
+                        onclick="filterTraders('balanced')">平衡型</button><button
+                        class="filter-btn flex-1 px-2 py-2 text-sm font-medium rounded-full" data-filter="aggressive"
+                        onclick="filterTraders('aggressive')">激进型</button></div>
+                <div id="trader-list-container" class="space-y-4">
+                    <div class="trader-card conservative bg-white p-4 rounded-2xl shadow-sm cursor-pointer"
+                        onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');">
+                        <div class="flex items-center mb-4"><img src="https://placehold.co/48x48/16A34A/FFFFFF?text=A"
+                                class="rounded-full" alt="Alpha Trader">
+                            <div class="ml-4">
+                                <p class="font-bold text-lg">Alpha Trader</p>
+                                <div class="flex items-center mt-1 space-x-2"><span
+                                        class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span><span
+                                        class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe:
+                                        2.1</span></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500">历史收益</p>
+                                <p class="font-semibold text-green-600 text-lg">+88%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">最大回撤</p>
+                                <p class="font-semibold text-gray-800 text-lg">7.5%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">资产(AUM)</p>
+                                <p class="font-semibold text-gray-800 text-lg">2.1M</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <p class="text-sm text-gray-600"><strong>策略简介：</strong>以趋势跟踪为主，结合网格策略，专注于BTC、ETH等主流币种，严控回撤。</p>
-            </div>
-
-            <!-- 核心数据指标 -->
-            <div class="p-4 grid grid-cols-2 gap-4">
-                <div class="bg-white p-3 rounded-xl shadow-sm"><p class="text-xs text-gray-500">累计收益</p><p class="font-semibold text-green-600 text-2xl">+88.15%</p></div>
-                <div class="bg-white p-3 rounded-xl shadow-sm"><p class="text-xs text-gray-500">最大回撤</p><p class="font-semibold text-red-600 text-2xl">7.52%</p></div>
-                <div class="bg-white p-3 rounded-xl shadow-sm"><p class="text-xs text-gray-500">年化收益</p><p class="font-semibold text-green-600 text-2xl">105.7%</p></div>
-                <div class="bg-white p-3 rounded-xl shadow-sm"><p class="text-xs text-gray-500">跟单资产 (AUM)</p><p class="font-semibold text-gray-800 text-2xl">2.1M <span class="text-base font-medium">USDT</span></p></div>
-            </div>
-
-            <!-- Tab 导航 -->
-            <div class="sticky top-0 bg-gray-50/80 backdrop-blur-sm z-10 border-b border-gray-200">
-                <div class="flex justify-around">
-                    <button id="tab-btn-overview" onclick="switchTraderDetailTab('overview')" class="trader-detail-tab active w-full py-3 text-sm font-semibold text-gray-500 transition-colors">概览</button>
-                    <button id="tab-btn-portfolio" onclick="switchTraderDetailTab('portfolio')" class="trader-detail-tab w-full py-3 text-sm font-semibold text-gray-500 transition-colors">持仓</button>
-                    <button id="tab-btn-stats" onclick="switchTraderDetailTab('stats')" class="trader-detail-tab w-full py-3 text-sm font-semibold text-gray-500 transition-colors">统计</button>
-                </div>
-            </div>
-
-            <!-- Tab 内容面板 -->
-            <div class="p-4">
-                <!-- 概览面板 -->
-                <div id="tab-panel-overview" class="space-y-6">
-                    <div class="bg-white p-4 rounded-2xl shadow-sm">
-                        <h3 class="font-semibold text-gray-700 mb-4">收益曲线</h3>
-                        <div class="h-48 w-full rounded-lg">
-                            <svg width="100%" height="100%" viewBox="0 0 300 150" preserveAspectRatio="none">
-                                <g class="grid-lines" stroke="#e5e7eb" stroke-width="0.5">
-                                    <line x1="0" y1="30" x2="300" y2="30"></line><line x1="0" y1="60" x2="300" y2="60"></line><line x1="0" y1="90" x2="300" y2="90"></line><line x1="0" y1="120" x2="300" y2="120"></line>
-                                </g>
-                                <path d="M 0 130 C 20 120, 40 90, 60 100 C 80 110, 100 80, 120 70 C 140 60, 160 40, 180 50 C 200 60, 220 30, 240 20 L 300 10" fill="none" stroke="#16a34a" stroke-width="2"/>
-                            </svg>
+                    <div class="trader-card conservative bg-white p-4 rounded-2xl shadow-sm cursor-pointer"
+                        onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');">
+                        <div class="flex items-center mb-4"><img src="https://placehold.co/48x48/15803D/FFFFFF?text=S"
+                                class="rounded-full" alt="Stable Growth">
+                            <div class="ml-4">
+                                <p class="font-bold text-lg">Stable Growth</p>
+                                <div class="flex items-center mt-1 space-x-2"><span
+                                        class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span><span
+                                        class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe:
+                                        1.9</span></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500">历史收益</p>
+                                <p class="font-semibold text-green-600 text-lg">+65%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">最大回撤</p>
+                                <p class="font-semibold text-gray-800 text-lg">5.2%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">资产(AUM)</p>
+                                <p class="font-semibold text-gray-800 text-lg">5.8M</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl shadow-sm">
-                        <h3 class="font-semibold text-gray-700 mb-4">月度收益</h3>
-                        <div class="h-32 w-full flex items-end justify-between text-center space-x-2">
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-green-400 w-4/5 rounded-t" style="height: 60%;"></div><p class="text-xs mt-1">1月</p></div>
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-red-400 w-4/5 rounded-t" style="height: 15%;"></div><p class="text-xs mt-1">2月</p></div>
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-green-400 w-4/5 rounded-t" style="height: 80%;"></div><p class="text-xs mt-1">3月</p></div>
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-green-400 w-4/5 rounded-t" style="height: 40%;"></div><p class="text-xs mt-1">4月</p></div>
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-red-400 w-4/5 rounded-t" style="height: 5%;"></div><p class="text-xs mt-1">5月</p></div>
-                             <div class="w-full flex flex-col justify-end items-center"><div class="bg-green-400 w-4/5 rounded-t" style="height: 95%;"></div><p class="text-xs mt-1">6月</p></div>
+                    <div class="trader-card balanced bg-white p-4 rounded-2xl shadow-sm cursor-pointer"
+                        onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');">
+                        <div class="flex items-center mb-4"><img src="https://placehold.co/48x48/2563EB/FFFFFF?text=D"
+                                class="rounded-full" alt="Delta Moderate">
+                            <div class="ml-4">
+                                <p class="font-bold text-lg">Delta Moderate</p>
+                                <div class="flex items-center mt-1 space-x-2"><span
+                                        class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">平衡型</span><span
+                                        class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe:
+                                        2.8</span></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500">历史收益</p>
+                                <p class="font-semibold text-green-600 text-lg">+180%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">最大回撤</p>
+                                <p class="font-semibold text-gray-800 text-lg">14.0%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">资产(AUM)</p>
+                                <p class="font-semibold text-gray-800 text-lg">1.2M</p>
+                            </div>
                         </div>
                     </div>
+                    <div class="trader-card aggressive bg-white p-4 rounded-2xl shadow-sm cursor-pointer"
+                        onclick="showSubScreen('screen-trader-detail'); switchTraderDetailTab('overview');">
+                        <div class="flex items-center mb-4"><img src="https://placehold.co/48x48/DC2626/FFFFFF?text=B"
+                                class="rounded-full" alt="Beta Quant">
+                            <div class="ml-4">
+                                <p class="font-bold text-lg">Beta Quant</p>
+                                <div class="flex items-center mt-1 space-x-2"><span
+                                        class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">激进型</span><span
+                                        class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Sharpe:
+                                        3.5</span></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500">历史收益</p>
+                                <p class="font-semibold text-green-600 text-lg">+350%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">最大回撤</p>
+                                <p class="font-semibold text-gray-800 text-lg">25.0%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">资产(AUM)</p>
+                                <p class="font-semibold text-gray-800 text-lg">800K</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 屏幕4: 操盘手详情页 -->
+        <div id="screen-trader-detail" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('traders')"><i data-lucide="arrow-left"></i></div>
+                <h1>操盘手详情</h1>
+            </div>
+            <div class="main-content with-action-btn pb-4">
+                <!-- 头部信息 -->
+                <div class="p-4 bg-white">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/64x64/16A34A/FFFFFF?text=A" class="rounded-full"
+                            alt="Trader Avatar">
+                        <div class="ml-4">
+                            <p class="font-bold text-xl">Alpha Trader</p>
+                            <div class="flex items-center mt-1 space-x-2">
+                                <span
+                                    class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">稳健型</span>
+                                <span
+                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full flex items-center"><i
+                                        data-lucide="users" class="w-3 h-3 mr-1"></i>2,158 人委托</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600"><strong>策略简介：</strong>以趋势跟踪为主，结合网格策略，专注于BTC、ETH等主流币种，严控回撤。</p>
                 </div>
 
-                <!-- 持仓面板 -->
-                <div id="tab-panel-portfolio" class="space-y-3 hidden">
+                <!-- 核心数据指标 -->
+                <div class="p-4 grid grid-cols-2 gap-4">
                     <div class="bg-white p-3 rounded-xl shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center"><img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" class="w-6 h-6 mr-2"><span class="font-bold">BTC/USDT</span></div>
-                            <span class="text-xs font-semibold text-white bg-green-500 px-2 py-0.5 rounded-full">做多</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 mt-3 text-xs text-center">
-                            <div><p class="text-gray-500">开仓均价</p><p class="font-mono mt-1">68,500.00</p></div>
-                            <div><p class="text-gray-500">当前价格</p><p class="font-mono mt-1">69,120.30</p></div>
-                            <div><p class="text-gray-500">浮动盈亏</p><p class="font-mono mt-1 font-bold text-green-600">+4.21%</p></div>
-                        </div>
+                        <p class="text-xs text-gray-500">累计收益</p>
+                        <p class="font-semibold text-green-600 text-2xl">+88.15%</p>
                     </div>
-                     <div class="bg-white p-3 rounded-xl shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center"><img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" class="w-6 h-6 mr-2"><span class="font-bold">ETH/USDT</span></div>
-                            <span class="text-xs font-semibold text-white bg-red-500 px-2 py-0.5 rounded-full">做空</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 mt-3 text-xs text-center">
-                            <div><p class="text-gray-500">开仓均价</p><p class="font-mono mt-1">3,610.00</p></div>
-                            <div><p class="text-gray-500">当前价格</p><p class="font-mono mt-1">3,580.50</p></div>
-                            <div><p class="text-gray-500">浮动盈亏</p><p class="font-mono mt-1 font-bold text-green-600">+1.85%</p></div>
-                        </div>
+                    <div class="bg-white p-3 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">最大回撤</p>
+                        <p class="font-semibold text-red-600 text-2xl">7.52%</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">年化收益</p>
+                        <p class="font-semibold text-green-600 text-2xl">105.7%</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">资产(AUM)</p>
+                        <p class="font-semibold text-gray-800 text-2xl">2.1M <span
+                                class="text-base font-medium">USDT</span></p>
                     </div>
                 </div>
 
-                <!-- 统计面板 -->
-                <div id="tab-panel-stats" class="bg-white p-4 rounded-2xl shadow-sm hidden">
-                     <dl class="divide-y divide-gray-100 text-sm">
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">夏普比率 (Sharpe)</dt><dd class="font-semibold text-gray-900">2.10</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">盈利因子</dt><dd class="font-semibold text-gray-900">2.85</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">交易胜率</dt><dd class="font-semibold text-green-600">72.4%</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">平均盈亏比</dt><dd class="font-semibold text-gray-900">1 : 1.5</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">平均持仓时间</dt><dd class="font-semibold text-gray-900">3天 5小时</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">交易频率</dt><dd class="font-semibold text-gray-900">每周 3.5 笔</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">总交易笔数</dt><dd class="font-semibold text-gray-900">185</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">盈利交易</dt><dd class="font-semibold text-green-600">134</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">亏损交易</dt><dd class="font-semibold text-red-600">51</dd></div>
-                        <div class="py-2.5 flex justify-between"><dt class="text-gray-600">最爱交易对</dt><dd class="font-semibold text-gray-900">BTC/USDT</dd></div>
+                <!-- Tab 导航 -->
+                <div class="sticky top-0 bg-gray-50/80 backdrop-blur-sm z-10 border-b border-gray-200">
+                    <div class="flex justify-around">
+                        <button id="tab-btn-overview" onclick="switchTraderDetailTab('overview')"
+                            class="trader-detail-tab active w-full py-3 text-sm font-semibold text-gray-500 transition-colors">概览</button>
+                        <button id="tab-btn-portfolio" onclick="switchTraderDetailTab('portfolio')"
+                            class="trader-detail-tab w-full py-3 text-sm font-semibold text-gray-500 transition-colors">持仓</button>
+                        <button id="tab-btn-stats" onclick="switchTraderDetailTab('stats')"
+                            class="trader-detail-tab w-full py-3 text-sm font-semibold text-gray-500 transition-colors">统计</button>
+                    </div>
+                </div>
+
+                <!-- Tab 内容面板 -->
+                <div class="p-4">
+                    <!-- 概览面板 -->
+                    <div id="tab-panel-overview" class="space-y-6">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm">
+                            <h3 class="font-semibold text-gray-700 mb-4">收益曲线</h3>
+                            <div class="h-48 w-full rounded-lg">
+                                <svg width="100%" height="100%" viewBox="0 0 300 150" preserveAspectRatio="none">
+                                    <g class="grid-lines" stroke="#e5e7eb" stroke-width="0.5">
+                                        <line x1="0" y1="30" x2="300" y2="30"></line>
+                                        <line x1="0" y1="60" x2="300" y2="60"></line>
+                                        <line x1="0" y1="90" x2="300" y2="90"></line>
+                                        <line x1="0" y1="120" x2="300" y2="120"></line>
+                                    </g>
+                                    <path
+                                        d="M 0 130 C 20 120, 40 90, 60 100 C 80 110, 100 80, 120 70 C 140 60, 160 40, 180 50 C 200 60, 220 30, 240 20 L 300 10"
+                                        fill="none" stroke="#16a34a" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm">
+                            <h3 class="font-semibold text-gray-700 mb-4">月度收益</h3>
+                            <div class="h-32 w-full flex items-end justify-between text-center space-x-2">
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-green-400 w-4/5 rounded-t" style="height: 60%;"></div>
+                                    <p class="text-xs mt-1">1月</p>
+                                </div>
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-red-400 w-4/5 rounded-t" style="height: 15%;"></div>
+                                    <p class="text-xs mt-1">2月</p>
+                                </div>
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-green-400 w-4/5 rounded-t" style="height: 80%;"></div>
+                                    <p class="text-xs mt-1">3月</p>
+                                </div>
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-green-400 w-4/5 rounded-t" style="height: 40%;"></div>
+                                    <p class="text-xs mt-1">4月</p>
+                                </div>
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-red-400 w-4/5 rounded-t" style="height: 5%;"></div>
+                                    <p class="text-xs mt-1">5月</p>
+                                </div>
+                                <div class="w-full flex flex-col justify-end items-center">
+                                    <div class="bg-green-400 w-4/5 rounded-t" style="height: 95%;"></div>
+                                    <p class="text-xs mt-1">6月</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 持仓面板 -->
+                    <div id="tab-panel-portfolio" class="space-y-3 hidden">
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center"><img
+                                        src="https://cryptologos.cc/logos/bitcoin-btc-logo.png"
+                                        class="w-6 h-6 mr-2"><span class="font-bold">BTC/USDT</span></div>
+                                <span
+                                    class="text-xs font-semibold text-white bg-green-500 px-2 py-0.5 rounded-full">做多</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-3 text-xs text-center">
+                                <div>
+                                    <p class="text-gray-500">开仓均价</p>
+                                    <p class="font-mono mt-1">68,500.00</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">当前价格</p>
+                                    <p class="font-mono mt-1">69,120.30</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">浮动盈亏</p>
+                                    <p class="font-mono mt-1 font-bold text-green-600">+4.21%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center"><img
+                                        src="https://cryptologos.cc/logos/ethereum-eth-logo.png"
+                                        class="w-6 h-6 mr-2"><span class="font-bold">ETH/USDT</span></div>
+                                <span
+                                    class="text-xs font-semibold text-white bg-red-500 px-2 py-0.5 rounded-full">做空</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-3 text-xs text-center">
+                                <div>
+                                    <p class="text-gray-500">开仓均价</p>
+                                    <p class="font-mono mt-1">3,610.00</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">当前价格</p>
+                                    <p class="font-mono mt-1">3,580.50</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">浮动盈亏</p>
+                                    <p class="font-mono mt-1 font-bold text-green-600">+1.85%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 统计面板 -->
+                    <div id="tab-panel-stats" class="bg-white p-4 rounded-2xl shadow-sm hidden">
+                        <dl class="divide-y divide-gray-100 text-sm">
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">夏普比率 (Sharpe)</dt>
+                                <dd class="font-semibold text-gray-900">2.10</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">盈利因子</dt>
+                                <dd class="font-semibold text-gray-900">2.85</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">交易胜率</dt>
+                                <dd class="font-semibold text-green-600">72.4%</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">平均盈亏比</dt>
+                                <dd class="font-semibold text-gray-900">1 : 1.5</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">平均持仓时间</dt>
+                                <dd class="font-semibold text-gray-900">3天 5小时</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">交易频率</dt>
+                                <dd class="font-semibold text-gray-900">每周 3.5 笔</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">总交易笔数</dt>
+                                <dd class="font-semibold text-gray-900">185</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">盈利交易</dt>
+                                <dd class="font-semibold text-green-600">134</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">亏损交易</dt>
+                                <dd class="font-semibold text-red-600">51</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between">
+                                <dt class="text-gray-600">最爱交易对</dt>
+                                <dd class="font-semibold text-gray-900">BTC/USDT</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="action-button-container">
+                <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="startKycFlow()">委托下单</button>
+            </div>
+        </div>
+
+        <!-- 屏幕5: 风险测评页 -->
+        <div id="screen-assessment" class="screen hidden">
+            <div class="page-header">
+                <h1>投资风险测评</h1>
+            </div>
+            <div class="main-content with-action-btn p-6 space-y-8">
+                <p class="text-sm text-gray-600 text-center">为了解您的投资偏好和风险承受能力，请完成以下问卷。(共10题)</p>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">1. 您的年龄范围是？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q1" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">18-30岁</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q1" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">31-50岁</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q1" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">50岁以上</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">2. 您的主要投资目标是？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q2" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">资产保值</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q2" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">稳健增长</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q2" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">快速增值</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">3. 您计划的投资期限是多久？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q3" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">1年以内</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q3" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">1-3年</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q3" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">3年以上</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">4. 您对加密货币的了解程度？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q4" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">几乎不了解</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q4" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">有一定了解</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q4" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">非常了解</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">5. 投资金额占您总金融资产的比例？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q5" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">低于10%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q5" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">10% -
+                                30%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q5" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">高于30%</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">6. 您如何看待投资亏损？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q6" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">很难接受亏损</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q6" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">可接受短期浮亏</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q6" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">可接受较大亏损</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">7. 您期望的年化收益率？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q7" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">0% -
+                                15%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q7" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">15% -
+                                50%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q7" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">50%以上</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">8. 若投资组合下跌20%，您会？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q8" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">全部或部分卖出</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q8" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">继续持有并观察</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q8" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">追加投资</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">9. 您的家庭年收入情况？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q9" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">稳定且有增长预期</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q9" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">稳定但增长空间不大</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q9" class="h-4 w-4 text-blue-600"><span
+                                class="ml-3 text-sm">收入不稳定</span></label></div>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-medium text-gray-800">10. 您更倾向哪种产品？</p>
+                    <div class="space-y-2"><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">A:
+                                回撤5%, 收益10%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">B:
+                                回撤15%, 收益30%</span></label><label
+                            class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input
+                                type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">C:
+                                回撤30%, 收益60%</span></label></div>
+                </div>
+            </div>
+            <div class="action-button-container"><button
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="submitAssessment()">提交</button></div>
+        </div>
+
+        <!-- 屏幕6: 测评结果页 -->
+        <div id="screen-assessment-result" class="screen hidden">
+            <div class="page-header">
+                <h1>测评结果</h1>
+            </div>
+            <div class="main-content with-action-btn p-4 space-y-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center"><i data-lucide="award"
+                        class="h-16 w-16 text-blue-500 mx-auto"></i>
+                    <p class="text-sm text-gray-500 mt-4">您的评级为</p>
+                    <h2 class="text-2xl font-bold text-blue-600 mt-1">B型 (平衡型)</h2>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-3">投资策略建议</h3>
+                    <p class="text-sm text-gray-600 mb-3">根据您的评级，我们推荐以下资金分配策略，以平衡风险与收益：</p>
+                    <div class="flex justify-between items-center text-center space-x-2">
+                        <div class="flex-1">
+                            <div class="bg-green-100 text-green-800 text-sm font-bold py-2 rounded-lg">30%<p
+                                    class="text-xs font-normal">稳健型</p>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-blue-100 text-blue-800 text-sm font-bold py-2 rounded-lg">40%<p
+                                    class="text-xs font-normal">平衡型</p>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-red-100 text-red-800 text-sm font-bold py-2 rounded-lg">30%<p
+                                    class="text-xs font-normal">激进型</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-3">此策略下，预计年化率 <span 
+                        class="font-semibold text-gray-700">30%</span>，最大回撤<span 
+                        class="font-semibold text-gray-700">17%</span>。</p>
+                    
+                </div>
+                <div id="assessment-calculator-container"></div>
+            </div>
+            <div class="action-button-container p-4 space-y-3"><button
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="navigate('traders')">进入操盘手广场</button><button
+                    class="w-full bg-white text-gray-700 font-bold py-3 rounded-xl border hover:bg-gray-100"
+                    onclick="showSubScreen('screen-assessment')">重新测评</button></div>
+        </div>
+
+        <!-- 屏幕7: KYC认证页 -->
+        <div id="screen-kyc" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-trader-detail')"><i
+                        data-lucide="arrow-left"></i></div>
+                <h1>身份认证 (KYC)</h1>
+            </div>
+            <div class="main-content with-action-btn p-6 space-y-8">
+                <div id="kyc-step-1-liveness">
+                    <p class="text-center font-semibold text-gray-800">第一步：活体识别</p>
+                    <p class="text-center text-sm text-gray-500 mt-2">请确保光线充足，并正对摄像头</p>
+                    <div
+                        class="relative w-64 h-64 mx-auto mt-8 flex items-center justify-center border-4 border-dashed border-blue-300 rounded-full bg-gray-50">
+                        <i data-lucide="scan-face" class="h-32 w-32 text-gray-300"></i></div>
+                    <p class="text-center text-blue-600 font-semibold mt-4 h-6" id="liveness-instruction">请将面部置于框内</p>
+                </div>
+                <div id="kyc-step-2-info" class="hidden space-y-6">
+                    <div
+                        class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg flex items-center">
+                        <i data-lucide="check-circle" class="h-5 w-5 mr-3"></i>
+                        <p class="text-sm font-semibold">活体识别成功</p>
+                    </div>
+                    <div><label for="real-name" class="block text-sm font-medium text-gray-700">真实姓名</label><input
+                            type="text" name="real-name" id="real-name"
+                            class="mt-1 block w-full rounded-lg border-gray-300 p-3 shadow-sm" placeholder="请输入您的真实姓名">
+                    </div>
+                    <div><label for="id-number" class="block text-sm font-medium text-gray-700">身份证号</label><input
+                            type="text" name="id-number" id="id-number"
+                            class="mt-1 block w-full rounded-lg border-gray-300 p-3 shadow-sm" placeholder="请输入您的身份证号码">
+                    </div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-2">上传身份证件</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div id="id-front-upload" onclick="simulateUpload('id-front-upload')"
+                                class="cursor-pointer h-28 bg-gray-100 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-center p-2">
+                                <i data-lucide="camera" class="h-8 w-8 text-gray-400"></i>
+                                <p class="text-xs text-gray-500 mt-2">点击上传人像面</p>
+                            </div>
+                            <div id="id-back-upload" onclick="simulateUpload('id-back-upload')"
+                                class="cursor-pointer h-28 bg-gray-100 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-center p-2">
+                                <i data-lucide="camera" class="h-8 w-8 text-gray-400"></i>
+                                <p class="text-xs text-gray-500 mt-2">点击上传国徽面</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-button-container"><button id="liveness-btn"
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="completeLivenessCheck()">开始识别</button><button id="kyc-submit-btn"
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hidden"
+                    onclick="submitKyc()">提交认证</button></div>
+        </div>
+
+        <!-- 屏幕8: 委托下单页 -->
+        <div id="screen-order" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-kyc')"><i data-lucide="arrow-left"></i></div>
+                <h1>委托下单</h1>
+            </div>
+            <div class="main-content with-action-btn p-6 space-y-6">
+                <div>
+                    <label class="text-sm font-medium text-gray-700">委托操盘手</label>
+                    <div class="mt-2 bg-gray-100 p-3 rounded-lg flex justify-between items-center">
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/16A34A/FFFFFF?text=A" class="rounded-full"
+                                alt="Trader Avatar">
+                            <span class="ml-3 font-semibold text-gray-800">Alpha Trader</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500">最低起投</p>
+                            <p class="font-semibold text-sm text-gray-800">50,000 <span class="text-xs">USDT</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div><label for="order-account-select" class="text-sm font-medium text-gray-700">委托账户</label><select
+                        id="order-account-select"
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg bg-white"></select></div>
+                <div>
+                    <label for="order-amount" class="text-sm font-medium text-gray-700">委托金额 (USDT)</label>
+                    <div class="mt-2 relative">
+                        <input type="number" id="order-amount" class="w-full p-4 border rounded-lg text-2xl font-bold"
+                            placeholder="0.00" value="50000">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">USDT</span>
+                    </div>
+                    <p id="order-available-balance" class="text-xs text-gray-500 mt-2">可用余额: 0.00 USDT</p>
+                    <!-- PM注：新增的风险提示 -->
+                    <div class="mt-2 bg-yellow-50 border-l-4 border-yellow-400 p-3 flex items-start">
+                        <div class="flex-shrink-0 pt-0.5">
+                            <i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs text-yellow-800">如果您委托金额超过账户总资产的50%时，该订单可能会被拒绝。如需增加大额委托，请<a href="#"
+                                    onclick="showSubScreen('screen-assessment'); return false;"
+                                    class="font-semibold underline hover:text-yellow-900">重新进行风险测评</a>。</p>
+                        </div>
+                    </div>
+                </div>
+                <div><label class="text-sm font-medium text-gray-700">选择合同模板</label><select
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg bg-white">
+                        <option>标准月度合同 (30%分红)</option>
+                        <option>季度灵活合同 (28%分红)</option>
+                    </select></div>
+                <div class="text-xs text-gray-500 space-y-2">
+                    <p>• 您的资产仍在个人交易所账户，平台不触碰本金。</p>
+                    <p>• 您已完成身份认证，下一步将进行合同签署。</p>
+                </div>
+            </div>
+            <div class="action-button-container"><button
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="showContractPreview()">预览合同并签署</button></div>
+        </div>
+
+        <!-- 屏幕9: 合同预览页 -->
+        <div id="screen-contract-preview" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-order')"><i data-lucide="arrow-left"></i></div>
+                <h1>预览合同</h1>
+            </div>
+            <div class="main-content with-action-btn p-6 text-sm text-gray-800 leading-relaxed">
+                <h2 class="text-xl font-bold text-center mb-6">数字资产委托管理协议</h2>
+                <div class="space-y-4 text-xs">
+                    <p><strong>甲方 (委托人):</strong> <span class="font-mono">138****8888</span></p>
+                    <p><strong>乙方 (平台方):</strong> 币联CoinLink</p>
+                    <p><strong>丙方 (管理人):</strong> Alpha Trader</p>
+                </div>
+                <div class="mt-6 space-y-5">
+                    <h3 class="font-bold text-base">1. 委托资产</h3>
+                    <p>甲方自愿将其在个人交易所账户中的数字资产，授权给丙方进行交易管理。</p>
+                    <h3 class="font-bold text-base">2. 委托期限</h3>
+                    <p>本协议期限为一个月，自签署生效之日起计算。</p>
+                    <h3 class="font-bold text-base">3. 收益与分配</h3>
+                    <p>协议周期内产生的交易利润，将按照甲方 <strong>70%</strong>，丙方 <strong>30%</strong> 的比例进行分配。</p>
+                    <h3 class="font-bold text-base">4. 风险提示</h3>
+                    <p>数字资产交易具有高风险性，可能导致部分或全部本金亏损。</p>
+                    <div class="mt-8 pt-6 border-t"><label for="signature-input"
+                            class="block font-medium text-gray-700">请在此处签名确认：</label><input type="text"
+                            id="signature-input"
+                            class="mt-2 block w-full rounded-lg border-gray-300 p-3 shadow-sm text-2xl font-handwritten"
+                            placeholder="请在此输入您的姓名..."></div>
+                </div>
+            </div>
+            <div class="action-button-container"><button
+                    class="w-full bg-green-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-green-700"
+                    onclick="confirmAndSignContract()">确认签署</button></div>
+        </div>
+
+        <!-- 屏幕10: 消息中心页 -->
+        <div id="screen-notifications" class="screen hidden">
+            <div class="page-header">
+                <h1>消息中心</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="divide-y divide-gray-200">
+                    <div class="p-4 flex items-start cursor-pointer hover:bg-gray-50 transition-colors"
+                        onclick="showSubScreen('screen-notification-contract-signed')">
+                        <div class="bg-blue-100 rounded-full p-2 mr-4 mt-1"><i data-lucide="file-text"
+                                class="h-6 w-6 text-blue-600"></i></div>
+                        <div class="flex-1">
+                            <p class="font-semibold">合同签署成功</p>
+                            <p class="text-sm text-gray-600">您与操盘手 Alpha Trader 的委托合同已生效，委托金额 50,000 USDT。</p>
+                            <p class="text-xs text-gray-400 mt-1">刚刚</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 self-center"></i>
+                    </div>
+                    <div class="p-4 flex items-start cursor-pointer hover:bg-gray-50 transition-colors"
+                        onclick="showSubScreen('screen-notification-profit-share')">
+                        <div class="bg-green-100 rounded-full p-2 mr-4 mt-1"><i data-lucide="hand-coins"
+                                class="h-6 w-6 text-green-600"></i></div>
+                        <div class="flex-1">
+                            <p class="font-semibold">分红结算通知</p>
+                            <p class="text-sm text-gray-600">7月分红账单已生成，请在72小时内完成支付确认。</p>
+                            <p class="text-xs text-gray-400 mt-1">2025-08-01 09:00</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400 self-center"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 合同签署成功通知详情页 -->
+        <div id="screen-notification-contract-signed" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('notifications')"><i data-lucide="arrow-left"></i></div>
+                <h1>通知详情</h1>
+            </div>
+            <div class="main-content with-action-btn p-4 space-y-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
+                    <i data-lucide="file-check-2" class="h-16 w-16 text-green-500 mx-auto"></i>
+                    <h2 class="text-xl font-bold text-gray-800 mt-4">合同已生效</h2>
+                    <p class="text-sm text-gray-500 mt-2">您与 Alpha Trader 的委托合同已成功签署并正式生效。</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-700 mb-3 border-b pb-2">合同要点</h3>
+                    <dl class="text-sm space-y-3">
+                        <div class="flex justify-between">
+                            <dt class="text-gray-500">操盘手</dt>
+                            <dd class="font-semibold text-gray-800">Alpha Trader</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt class="text-gray-500">委托金额</dt>
+                            <dd class="font-semibold text-gray-800">50,000.00 USDT</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt class="text-gray-500">合同周期</dt>
+                            <dd class="font-semibold text-gray-800">2025-08-12 至 2025-09-11</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt class="text-gray-500">分红比例</dt>
+                            <dd class="font-semibold text-gray-800">您 70% / 操盘手 30%</dd>
+                        </div>
                     </dl>
                 </div>
             </div>
-        </div>
-        <div class="action-button-container">
-            <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700" onclick="startKycFlow()">委托下单</button>
-        </div>
-    </div>
-    <!-- ================================================================== -->
-    <!-- 操盘手详情页优化结束 -->
-    <!-- ================================================================== -->
-    
-    <!-- 屏幕5: 风险测评页 -->
-    <div id="screen-assessment" class="screen hidden">
-        <div class="page-header"><h1>投资风险测评</h1></div>
-        <div class="main-content with-action-btn p-6 space-y-8">
-            <p class="text-sm text-gray-600 text-center">为了解您的投资偏好和风险承受能力，请完成以下问卷。(共10题)</p>
-            <div class="space-y-3"><p class="font-medium text-gray-800">1. 您的年龄范围是？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">18-30岁</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">31-50岁</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">50岁以上</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">2. 您的主要投资目标是？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">资产保值</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">稳健增长</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">快速增值</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">3. 您计划的投资期限是多久？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">1年以内</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">1-3年</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">3年以上</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">4. 您对加密货币的了解程度？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">几乎不了解</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">有一定了解</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">非常了解</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">5. 投资金额占您总金融资产的比例？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">低于10%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">10% - 30%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">高于30%</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">6. 您如何看待投资亏损？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">很难接受亏损</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">可接受短期浮亏</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">可接受较大亏损</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">7. 您期望的年化收益率？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">0% - 15%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">15% - 50%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">50%以上</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">8. 若投资组合下跌20%，您会？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">全部或部分卖出</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">继续持有并观察</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">追加投资</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">9. 您的家庭年收入情况？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">稳定且有增长预期</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">稳定但增长空间不大</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">收入不稳定</span></label></div></div>
-            <div class="space-y-3"><p class="font-medium text-gray-800">10. 您更倾向哪种产品？</p><div class="space-y-2"><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">A: 回撤5%, 收益10%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">B: 回撤15%, 收益30%</span></label><label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" class="h-4 w-4 text-blue-600"><span class="ml-3 text-sm">C: 回撤30%, 收益60%</span></label></div></div>
-        </div>
-        <div class="action-button-container"><button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700" onclick="submitAssessment()">提交</button></div>
-    </div>
-    
-    <!-- 屏幕6: 测评结果页 -->
-    <div id="screen-assessment-result" class="screen hidden">
-        <div class="page-header"><h1>测评结果</h1></div>
-        <div class="main-content with-action-btn p-4 space-y-4">
-            <div class="bg-white p-6 rounded-2xl shadow-sm text-center"><i data-lucide="award" class="h-16 w-16 text-blue-500 mx-auto"></i><p class="text-sm text-gray-500 mt-4">您的评级为</p><h2 class="text-2xl font-bold text-blue-600 mt-1">B型 (平衡型)</h2></div>
-            <div class="bg-white p-4 rounded-2xl shadow-sm"><h3 class="font-semibold text-gray-800 mb-3">投资策略建议</h3><p class="text-sm text-gray-600 mb-3">根据您的评级，我们推荐以下资金分配策略，以平衡风险与收益：</p><div class="flex justify-between items-center text-center space-x-2"><div class="flex-1"><div class="bg-green-100 text-green-800 text-sm font-bold py-2 rounded-lg">50%<p class="text-xs font-normal">稳健型</p></div></div><div class="flex-1"><div class="bg-blue-100 text-blue-800 text-sm font-bold py-2 rounded-lg">30%<p class="text-xs font-normal">平衡型</p></div></div><div class="flex-1"><div class="bg-red-100 text-red-800 text-sm font-bold py-2 rounded-lg">20%<p class="text-xs font-normal">激进型</p></div></div></div><p class="text-xs text-center text-gray-500 mt-3">此策略下，预计年化率 <span class="font-semibold text-gray-700">20% ~ 60%</span></p></div>
-            <div id="assessment-calculator-container"></div>
-        </div>
-        <div class="action-button-container p-4 space-y-3"><button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700" onclick="navigate('traders')">进入操盘手广场</button><button class="w-full bg-white text-gray-700 font-bold py-3 rounded-xl border hover:bg-gray-100" onclick="showSubScreen('screen-assessment')">重新测评</button></div>
-    </div>
-    
-    <!-- 屏幕7: KYC认证页 -->
-    <div id="screen-kyc" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="showSubScreen('screen-trader-detail')"><i data-lucide="arrow-left"></i></div><h1>身份认证 (KYC)</h1></div>
-        <div class="main-content with-action-btn p-6 space-y-8">
-            <div id="kyc-step-1-liveness"><p class="text-center font-semibold text-gray-800">第一步：活体识别</p><p class="text-center text-sm text-gray-500 mt-2">请确保光线充足，并正对摄像头</p><div class="relative w-64 h-64 mx-auto mt-8 flex items-center justify-center border-4 border-dashed border-blue-300 rounded-full bg-gray-50"><i data-lucide="scan-face" class="h-32 w-32 text-gray-300"></i></div><p class="text-center text-blue-600 font-semibold mt-4 h-6" id="liveness-instruction">请将面部置于框内</p></div>
-            <div id="kyc-step-2-info" class="hidden space-y-6">
-                <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg flex items-center"><i data-lucide="check-circle" class="h-5 w-5 mr-3"></i><p class="text-sm font-semibold">活体识别成功</p></div>
-                <div><label for="real-name" class="block text-sm font-medium text-gray-700">真实姓名</label><input type="text" name="real-name" id="real-name" class="mt-1 block w-full rounded-lg border-gray-300 p-3 shadow-sm" placeholder="请输入您的真实姓名"></div>
-                <div><label for="id-number" class="block text-sm font-medium text-gray-700">身份证号</label><input type="text" name="id-number" id="id-number" class="mt-1 block w-full rounded-lg border-gray-300 p-3 shadow-sm" placeholder="请输入您的身份证号码"></div>
-                <div><label class="block text-sm font-medium text-gray-700 mb-2">上传身份证件</label><div class="grid grid-cols-2 gap-4"><div id="id-front-upload" onclick="simulateUpload('id-front-upload')" class="cursor-pointer h-28 bg-gray-100 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-center p-2"><i data-lucide="camera" class="h-8 w-8 text-gray-400"></i><p class="text-xs text-gray-500 mt-2">点击上传人像面</p></div><div id="id-back-upload" onclick="simulateUpload('id-back-upload')" class="cursor-pointer h-28 bg-gray-100 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-center p-2"><i data-lucide="camera" class="h-8 w-8 text-gray-400"></i><p class="text-xs text-gray-500 mt-2">点击上传国徽面</p></div></div></div>
+            <div class="action-button-container p-4 space-y-3">
+                <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700"
+                    onclick="alert('跳转到合同详情页...');">查看合同详情</button>
+                <button class="w-full bg-white text-gray-700 font-bold py-3 rounded-xl border hover:bg-gray-100"
+                    onclick="navigate('assets')">返回资产页</button>
             </div>
         </div>
-        <div class="action-button-container"><button id="liveness-btn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700" onclick="completeLivenessCheck()">开始识别</button><button id="kyc-submit-btn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hidden" onclick="submitKyc()">提交认证</button></div>
-    </div>
-    
-    <!-- 屏幕8: 委托下单页 -->
-    <div id="screen-order" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="showSubScreen('screen-kyc')"><i data-lucide="arrow-left"></i></div><h1>委托下单</h1></div>
-        <div class="main-content with-action-btn p-6 space-y-6">
-            <div><label class="text-sm font-medium text-gray-700">委托操盘手</label><div class="mt-2 bg-gray-100 p-3 rounded-lg flex items-center"><img src="https://placehold.co/40x40/16A34A/FFFFFF?text=A" class="rounded-full" alt="Trader Avatar"><span class="ml-3 font-semibold">Alpha Trader</span></div></div>
-            <div><label for="order-account-select" class="text-sm font-medium text-gray-700">委托账户</label><select id="order-account-select" class="mt-2 w-full p-3 border border-gray-300 rounded-lg bg-white"></select></div>
-            <div><label for="order-amount" class="text-sm font-medium text-gray-700">委托金额 (USDT)</label><div class="mt-2 relative"><input type="number" id="order-amount" class="w-full p-4 border rounded-lg text-2xl font-bold" placeholder="0.00" value="50000"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">USDT</span></div><p id="order-available-balance" class="text-xs text-gray-500 mt-2">可用余额: 0.00 USDT</p></div>
-            <div><label class="text-sm font-medium text-gray-700">选择合同模板</label><select class="mt-2 w-full p-3 border rounded-lg bg-white"><option>标准月度合同 (30%分红)</option><option>季度灵活合同 (28%分红)</option></select></div>
-            <div class="text-xs text-gray-500 space-y-2"><p>• 您的资产仍在个人交易所账户，平台不触碰本金。</p><p>• 您已完成身份认证，下一步将进行合同签署。</p></div>
+
+        <!-- 分红结算通知详情页 -->
+        <div id="screen-notification-profit-share" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('notifications')"><i data-lucide="arrow-left"></i></div>
+                <h1>分红结算通知</h1>
+            </div>
+            <div class="main-content p-4 space-y-4 pb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
+                    <p class="text-sm text-gray-500">操盘手分润金额（待支付）</p>
+                    <p class="text-4xl font-bold text-blue-600 my-2">8,204.85 <span
+                            class="text-2xl font-medium text-gray-500">USDT</span></p>
+                    <p class="text-xs text-red-500 mt-2">请于 2025-08-04 09:00 前完成支付</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-700 mb-3 border-b pb-2">账单明细</h3>
+                    <dl class="text-sm space-y-3 divide-y divide-gray-100">
+                        <div class="flex justify-between pt-2">
+                            <dt class="text-gray-500">期初资金</dt>
+                            <dd class="font-mono text-gray-800">1,500,000.00</dd>
+                        </div>
+                        <div class="flex justify-between pt-2">
+                            <dt class="text-gray-500">期末资金</dt>
+                            <dd class="font-mono text-gray-800">1,541,024.23</dd>
+                        </div>
+                        <div class="flex justify-between pt-2">
+                            <dt class="text-gray-500">期间总收益</dt>
+                            <dd class="font-mono text-green-600 font-semibold">+41,024.23</dd>
+                        </div>
+                        <div class="flex justify-between pt-2">
+                            <dt class="text-gray-500">投资人收益 (70%)</dt>
+                            <dd class="font-mono text-gray-800">32,819.38</dd>
+                        </div>
+                        <div class="flex justify-between pt-2">
+                            <dt class="text-gray-500">操盘手分润 (30%)</dt>
+                            <dd class="font-mono text-blue-600 font-semibold">8,204.85</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-700 mb-4">收款地址 (Beneficiary Address)</h3>
+                    <div class="space-y-6">
+                        <!-- TRON/TRC20 地址 -->
+                        <div class="space-y-3">
+                            <p class="font-medium text-gray-600 text-sm">TRC-20 (TRON Network)</p>
+                            <div class="w-40 h-40 bg-gray-100 mx-auto rounded-lg flex items-center justify-center"><i
+                                    data-lucide="qr-code" class="w-24 h-24 text-gray-400"></i></div>
+                            <div class="relative bg-gray-50 p-2 rounded-lg flex items-center">
+                                <p id="tron-address" class="text-xs font-mono text-gray-700 flex-1 break-all pr-12">
+                                    TCTXBpBtc29MfmBRkfyKm2J66NP59gpqmo</p>
+                                <button onclick="copyAddress('TCTXBpBtc29MfmBRkfyKm2J66NP59gpqmo', this)"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-200 hover:bg-gray-300 p-1.5 rounded-md"><i
+                                        data-lucide="copy" class="h-4 w-4 text-gray-600"></i><span
+                                        class="sr-only">复制</span></button>
+                            </div>
+                        </div>
+                        <!-- ETH/ERC20 地址 -->
+                        <div class="space-y-3 pt-6 border-t">
+                            <p class="font-medium text-gray-600 text-sm">ERC-20 (Ethereum Network)</p>
+                            <div class="w-40 h-40 bg-gray-100 mx-auto rounded-lg flex items-center justify-center"><i
+                                    data-lucide="qr-code" class="w-24 h-24 text-gray-400"></i></div>
+                            <div class="relative bg-gray-50 p-2 rounded-lg flex items-center">
+                                <p id="eth-address" class="text-xs font-mono text-gray-700 flex-1 break-all pr-12">
+                                    0xe560d921dd34c79fdba0fbfec9aa52d194ca89a7</p>
+                                <button onclick="copyAddress('0xe560d921dd34c79fdba0fbfec9aa52d194ca89a7', this)"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-200 hover:bg-gray-300 p-1.5 rounded-md"><i
+                                        data-lucide="copy" class="h-4 w-4 text-gray-600"></i><span
+                                        class="sr-only">复制</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="action-button-container"><button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-blue-700" onclick="showContractPreview()">预览合同并签署</button></div>
-    </div>
-    
-    <!-- 屏幕9: 合同预览页 -->
-    <div id="screen-contract-preview" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="showSubScreen('screen-order')"><i data-lucide="arrow-left"></i></div><h1>预览合同</h1></div>
-        <div class="main-content with-action-btn p-6 text-sm text-gray-800 leading-relaxed">
-            <h2 class="text-xl font-bold text-center mb-6">数字资产委托管理协议</h2>
-            <div class="space-y-4 text-xs"><p><strong>甲方 (委托人):</strong> <span class="font-mono">138****8888</span></p><p><strong>乙方 (平台方):</strong> 币联CoinLink</p><p><strong>丙方 (管理人):</strong> Alpha Trader</p></div>
-            <div class="mt-6 space-y-5"><h3 class="font-bold text-base">1. 委托资产</h3><p>甲方自愿将其在个人交易所账户中的数字资产，授权给丙方进行交易管理。</p><h3 class="font-bold text-base">2. 委托期限</h3><p>本协议期限为一个月，自签署生效之日起计算。</p><h3 class="font-bold text-base">3. 收益与分配</h3><p>协议周期内产生的交易利润，将按照甲方 <strong>70%</strong>，丙方 <strong>30%</strong> 的比例进行分配。</p><h3 class="font-bold text-base">4. 风险提示</h3><p>数字资产交易具有高风险性，可能导致部分或全部本金亏损。</p><div class="mt-8 pt-6 border-t"><label for="signature-input" class="block font-medium text-gray-700">请在此处签名确认：</label><input type="text" id="signature-input" class="mt-2 block w-full rounded-lg border-gray-300 p-3 shadow-sm text-2xl font-handwritten" placeholder="请在此输入您的姓名..."></div></div>
+
+
+        <!-- 屏幕11: 我的/个人中心页 -->
+        <div id="screen-profile" class="screen hidden">
+            <div class="page-header">
+                <h1>我的</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="flex items-center bg-white p-4 rounded-2xl shadow-sm mb-6"><img
+                        src="https://placehold.co/64x64/3B82F6/FFFFFF?text=U" class="rounded-full" alt="User Avatar">
+                    <div class="ml-4">
+                        <p class="font-bold text-xl">138****8888</p>
+                        <p class="text-sm text-gray-500 mt-1">投资者评级: <span class="font-semibold text-blue-600">B型
+                                (平衡型)</span></p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <ul class="divide-y divide-gray-200">
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showApiBindingPage()">
+                            <div class="flex items-center"><i data-lucide="key-round"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>交易所账户绑定</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-my-trader-detail')">
+                            <div class="flex items-center"><i data-lucide="user-check"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>我的操盘手</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showMyContractsPage()">
+                            <div class="flex items-center"><i data-lucide="file-text"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>我的合同</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-my-assessment-result')">
+                            <div class="flex items-center"><i data-lucide="clipboard-list"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>我的测评</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showCalculatorScreen()">
+                            <div class="flex items-center"><i data-lucide="calculator"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>投资收益测算</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-settings')">
+                            <div class="flex items-center"><i data-lucide="settings"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>设置</span></div><i
+                                data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6"><button
+                        class="w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl hover:bg-red-100"
+                        onclick="logout()">退出登录</button></div>
+            </div>
         </div>
-        <div class="action-button-container"><button class="w-full bg-green-600 text-white font-bold py-3 rounded-xl shadow-md hover:bg-green-700" onclick="confirmAndSignContract()">确认签署并生效</button></div>
-    </div>
-    
-    <!-- 屏幕10: 消息中心页 -->
-    <div id="screen-notifications" class="screen hidden">
-        <div class="page-header"><h1>消息中心</h1></div>
-        <div class="main-content p-4"><div class="divide-y divide-gray-200"><div class="p-4 flex items-start"><div class="bg-blue-100 rounded-full p-2 mr-4"><i data-lucide="file-text" class="h-6 w-6 text-blue-600"></i></div><div><p class="font-semibold">合同签署成功</p><p class="text-sm text-gray-600">您与操盘手 Alpha Trader 的委托合同已生效，委托金额 50,000 USDT。</p><p class="text-xs text-gray-400 mt-1">刚刚</p></div></div><div class="p-4 flex items-start"><div class="bg-green-100 rounded-full p-2 mr-4"><i data-lucide="dollar-sign" class="h-6 w-6 text-green-600"></i></div><div><p class="font-semibold">分红结算通知</p><p class="text-sm text-gray-600">7月分红账单已生成，请在72小时内完成支付确认。</p><p class="text-xs text-gray-400 mt-1">2025-08-01 09:00</p></div></div></div></div>
-    </div>
-    
-    <!-- 屏幕11: 我的/个人中心页 -->
-    <div id="screen-profile" class="screen hidden">
-        <div class="page-header"><h1>我的</h1></div>
-        <div class="main-content p-4">
-            <div class="flex items-center bg-white p-4 rounded-2xl shadow-sm mb-6"><img src="https://placehold.co/64x64/3B82F6/FFFFFF?text=U" class="rounded-full" alt="User Avatar"><div class="ml-4"><p class="font-bold text-xl">138****8888</p><p class="text-sm text-gray-500 mt-1">投资者评级: <span class="font-semibold text-blue-600">B型 (平衡型)</span></p></div></div>
-            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-                <ul class="divide-y divide-gray-200">
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showApiBindingPage()"><div class="flex items-center"><i data-lucide="key-round" class="h-5 w-5 text-gray-500 mr-3"></i><span>交易所账户绑定</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showSubScreen('screen-my-trader-detail')"><div class="flex items-center"><i data-lucide="user-check" class="h-5 w-5 text-gray-500 mr-3"></i><span>我的操盘手</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showSubScreen('screen-my-contracts')"><div class="flex items-center"><i data-lucide="file-text" class="h-5 w-5 text-gray-500 mr-3"></i><span>我的合同</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showSubScreen('screen-my-assessment-result')"><div class="flex items-center"><i data-lucide="clipboard-list" class="h-5 w-5 text-gray-500 mr-3"></i><span>投资者测评</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showCalculatorScreen()"><div class="flex items-center"><i data-lucide="calculator" class="h-5 w-5 text-gray-500 mr-3"></i><span>投资收益测算</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
-                    <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50" onclick="showSubScreen('screen-settings')"><div class="flex items-center"><i data-lucide="settings" class="h-5 w-5 text-gray-500 mr-3"></i><span>设置</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li>
+
+        <!-- 交易所API绑定页 -->
+        <div id="screen-api-binding" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>交易所账户绑定</h1>
+            </div>
+            <div class="main-content p-4 space-y-4">
+                <div id="api-binding-list-container" class="space-y-3"></div>
+                <button onclick="showSubScreen('screen-api-binding-form')"
+                    class="w-full flex items-center justify-center py-3 px-4 border-2 border-dashed border-gray-300 rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-50">
+                    <i data-lucide="plus" class="h-5 w-5 mr-2"></i>
+                    添加新账户绑定
+                </button>
+            </div>
+        </div>
+
+        <!-- 交易所API绑定表单页 -->
+        <div id="screen-api-binding-form" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showApiBindingPage()"><i data-lucide="arrow-left"></i></div>
+                <h1>绑定新账户</h1>
+            </div>
+            <div class="main-content with-action-btn p-6 space-y-6">
+                <div><label class="text-sm font-medium text-gray-700">账户别名</label><input type="text"
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg" placeholder="请输入账户别名"></div>
+                <div><label class="text-sm font-medium text-gray-700">选择交易所</label><select
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg bg-white">
+                        <option>Binance (币安)</option>
+                        <option>OKX (欧易)</option>
+                        <option>Bybit</option>
+                    </select></div>
+                <div><label class="text-sm font-medium text-gray-700">API Key</label><input type="text"
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg" placeholder="请输入 API Key"></div>
+                <div><label class="text-sm font-medium text-gray-700">Secret Key</label><input type="password"
+                        class="mt-2 w-full p-3 border border-gray-300 rounded-lg" placeholder="请输入 Secret Key"></div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                    <div class="flex">
+                        <div class="flex-shrink-0"><i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-400"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-yellow-700">请确保 API Key 仅开启 <span class="font-bold">读取</span> 和 <span
+                                    class="font-bold">现货/合约交易</span> 权限。严禁开启提现权限！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-button-container">
+                <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md"
+                    onclick="alert('绑定成功！'); showApiBindingPage();">确认绑定</button>
+            </div>
+        </div>
+
+        <div id="screen-my-trader-detail" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>我的操盘手</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <div class="flex items-center mb-4"><img src="https://placehold.co/64x64/16A34A/FFFFFF?text=A"
+                            class="rounded-full" alt="Trader Avatar">
+                        <div class="ml-4 flex-grow">
+                            <p class="font-bold text-xl">Alpha Trader</p><span
+                                class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full mt-1 inline-block">稳健型</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center py-4 border-y">
+                        <div>
+                            <p class="text-sm text-gray-500">委托金额</p>
+                            <p class="font-semibold text-lg">50,000 USDT</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">当前收益</p>
+                            <p class="font-semibold text-green-600 text-lg">+1,842.55</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-my-contracts" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>我的合同</h1>
+            </div>
+            <div class="px-4 pt-2 border-b bg-white">
+                <nav id="contract-tabs" class="flex justify-around">
+                    <button data-status="active" class="tab-button text-sm sm:text-base">生效中</button>
+                    <button data-status="pending" class="tab-button text-sm sm:text-base">审核中</button>
+                    <button data-status="ended" class="tab-button text-sm sm:text-base">已结束</button>
+                    <button data-status="rejected" class="tab-button text-sm sm:text-base">已拒绝</button>
+                </nav>
+            </div>
+            <div id="contracts-list-container" class="main-content p-4 space-y-4"></div>
+        </div>
+
+        <div id="screen-contract-detail" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showMyContractsPage()"><i data-lucide="arrow-left"></i></div>
+                <h1>合同详情</h1>
+            </div>
+            <div class="main-content p-4 space-y-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm space-y-3">
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">合同编号</p>
+                        <p id="contract-id" class="font-semibold text-sm text-gray-800 font-mono">C-202508-AT01</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">操盘手</p>
+                        <p id="contract-trader" class="font-semibold text-gray-800">Alpha Trader</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">委托金额</p>
+                        <p id="contract-amount" class="font-semibold text-lg text-green-600">50,000 USDT</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">生效日期</p>
+                        <p id="contract-start-date" class="font-semibold text-gray-800">2025-08-12</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">到期日期</p>
+                        <p id="contract-end-date" class="font-semibold text-gray-800">2025-09-12</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">合同状态</p><span id="contract-status"
+                            class="text-xs font-medium bg-purple-100 text-purple-800 px-2 py-1 rounded-full">生效中</span>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <h3 class="font-semibold text-gray-800 mb-2">协议详情</h3>
+                    <div class="text-xs text-gray-600 leading-relaxed max-h-80 overflow-y-auto">
+                        <p>本协议由甲方（委托人）、乙方（平台方）和丙方（管理人）三方共同签署，旨在明确各方在数字资产交易委托管理中的权利和义务。</p>
+                        <p class="mt-2"><strong>第一条 委托资产：</strong> 甲方自愿将其在个人交易所账户中的数字资产，通过API授权方式，委托给丙方进行交易管理。本协议项下委托资产总额为 <span class="font-semibold">50,000 USDT</span>。</p>
+                        <p class="mt-2"><strong>第二条 委托期限：</strong> 本协议期限自 <span class="font-semibold">2025-08-12</span> 起，至 <span class="font-semibold">2025-09-12</span> 止，共计30天。</p>
+                        <p class="mt-2"><strong>第三条 收益与分配：</strong> 在委托期间，如果产生净利润，将按照 <span class="font-semibold">70% (甲方) / 30% (丙方)</span> 的比例进行分配。如果产生亏损，将全部由甲方承担。</p>
+                        <p class="mt-2"><strong>第四条 风险提示：</strong> 甲方已充分了解并接受，数字资产交易具有高风险性，市场波动可能导致本金部分或全部亏损。过往业绩不代表未来收益，本协议不构成任何收益保证。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-my-assessment-result" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>我的测评</h1>
+            </div>
+            <div class="main-content p-8 flex flex-col items-center text-center justify-center"><i data-lucide="award"
+                    class="h-24 w-24 text-blue-500 mx-auto"></i>
+                <p class="text-base text-gray-500 mt-10">您的当前风险评级为</p>
+                <h2 class="text-4xl font-bold text-blue-600 mt-2">B型 (平衡型)</h2>
+                <p class="mt-6 max-w-sm mx-auto leading-relaxed text-gray-600">
+                    您愿意在承担中等风险的前提下，寻求资产的长期稳定增值，对市场的短期波动有一定容忍度。</p>
+                <p class="text-xs text-gray-400 mt-8">上次测评时间: 2025-08-12</p>
+            </div>
+            <div class="action-button-container p-4"><button
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md"
+                    onclick="showSubScreen('screen-assessment')">重新测评</button></div>
+        </div>
+        <div id="screen-calculator" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>投资收益测算</h1>
+            </div>
+            <div class="main-content p-4">
+                <div id="standalone-calculator-container"></div>
+            </div>
+        </div>
+
+        <!-- 设置页  -->
+        <div id="screen-settings" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div>
+                <h1>设置</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <ul class="divide-y divide-gray-200">
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-privacy-policy')">
+                            <div class="flex items-center"><i data-lucide="shield"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>隐私政策</span></div>
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-about-us')">
+                            <div class="flex items-center"><i data-lucide="info"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>关于我们</span></div>
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 隐私政策页  -->
+        <div id="screen-privacy-policy" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-settings')"><i data-lucide="arrow-left"></i>
+                </div>
+                <h1>隐私政策</h1>
+            </div>
+            <div class="main-content p-6 overflow-y-auto leading-relaxed text-gray-800 text-sm">
+                <p class="text-xs text-gray-500 text-center mb-4">本政策最后更新日期：2025年08月24日</p>
+                <h2 class="text-lg font-bold mb-3">1. 我们如何收集和使用您的个人信息</h2>
+                <p>为了向您提供服务，我们可能需要收集以下信息：</p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mt-2">
+                    <li><strong class="font-semibold">注册信息：</strong>手机号码。</li>
+                    <li><strong class="font-semibold">身份认证信息：</strong>姓名、身份证号码、面部生物特征。</li>
+                    <li><strong class="font-semibold">交易信息：</strong>API Key、Secret Key，用于读取您在交易所的资产和交易历史，并执行交易指令。</li>
+                    <li><strong class="font-semibold">设备信息：</strong>设备型号、操作系统版本，用于优化兼容性。</li>
+                </ul>
+                <h2 class="text-lg font-bold mt-6 mb-3">2. 我们如何共享、转让、公开披露您的个人信息</h2>
+                <p>我们承诺，除非获得您的明确同意或法律法规要求，我们不会与任何公司、组织和个人共享、转让您的个人信息。</p>
+                <p class="mt-2">我们已通过技术和管理手段确保API密钥仅用于交易操作，<strong class="text-red-600">无法用于提现</strong>。您的资产始终在您自己的交易所账户中。</p>
+                <h2 class="text-lg font-bold mt-6 mb-3">3. 您的权利</h2>
+                <p>您有权访问、更正、删除您的个人信息，并随时撤回您对我们处理个人信息的授权。</p>
+                <h2 class="text-lg font-bold mt-6 mb-3">8. 如何联系我们</h2>
+                <p>如果您对本隐私政策有任何疑问、意见或建议，请通过以下方式联系我们：</p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mt-2">
+                    <li><strong class="font-semibold">客服邮箱：</strong>support@yourplatform.com</li>
                 </ul>
             </div>
-            <div class="mt-6"><button class="w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl hover:bg-red-100" onclick="logout()">退出登录</button></div>
         </div>
+
+        <!-- 关于我们页  -->
+        <div id="screen-about-us" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-settings')"><i data-lucide="arrow-left"></i>
+                </div>
+                <h1>关于我们</h1>
+            </div>
+            <div class="main-content p-4">
+                <div class="mt-8 flex flex-col items-center text-center">
+                    <img src="https://placehold.co/80x80/3B82F6/FFFFFF?text=CL" alt="CoinLink Logo"
+                        class="w-20 h-20 rounded-xl shadow-md">
+                    <p class="text-xl font-bold mt-4">币联 CoinLink</p>
+                    <p class="text-sm text-gray-500 mt-2">安全、透明、合规的数字资产服务平台</p>
+                    <p class="text-xs text-gray-400 mt-1">Version 1.2.5</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden mt-8">
+                    <ul class="divide-y divide-gray-200">
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-company-profile')">
+                            <div class="flex items-center"><i data-lucide="building-2"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>公司介绍</span></div>
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showContactUsModal()">
+                            <div class="flex items-center"><i data-lucide="mail"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>联系我们</span></div>
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                        <li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"
+                            onclick="showSubScreen('screen-terms-of-service')">
+                            <div class="flex items-center"><i data-lucide="file-signature"
+                                    class="h-5 w-5 text-gray-500 mr-3"></i><span>服务协议</span></div>
+                            <i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-400 p-4 mt-auto">
+                <p>&copy; 2025 CoinLink Corp. All Rights Reserved.</p>
+            </div>
+        </div>
+
+        <!-- 公司介绍页 -->
+        <div id="screen-company-profile" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-about-us')"><i data-lucide="arrow-left"></i>
+                </div>
+                <h1>公司介绍</h1>
+            </div>
+            <div class="main-content p-6 overflow-y-auto leading-relaxed text-gray-800 text-sm">
+                <p><strong>币联CoinLink</strong>
+                    是一家致力于为全球数字资产投资者提供安全、透明、合规的AI量化托管服务的金融科技公司。我们的使命是通过尖端的AI算法和严格的风控体系，帮助用户实现数字资产的稳健增值。</p>
+                <p class="mt-4">我们坚信，透明度是建立信任的基石。在CoinLink，您的资产始终存放在您自己的账户，平台不触碰本金。我们只收取交易产生的利润分成，真正做到与用户利益深度绑定。</p>
+            </div>
+        </div>
+
+        <!-- 服务协议页  -->
+        <div id="screen-terms-of-service" class="screen hidden">
+            <div class="page-header">
+                <div class="back-button" onclick="showSubScreen('screen-about-us')"><i data-lucide="arrow-left"></i>
+                </div>
+                <h1>服务协议</h1>
+            </div>
+            <div class="main-content p-6 overflow-y-auto leading-relaxed text-gray-800 text-sm">
+                <p class="text-xs text-gray-500 text-center mb-4">本协议最后更新日期：2025年08月24日</p>
+                <h3 class="text-base font-bold mt-4">1. 总则</h3>
+                <p class="mt-2">1.1 本协议内容包括协议正文及所有币联CoinLink已经发布或将来可能发布的各类规则、声明、通知等。</p>
+                <h3 class="text-base font-bold mt-4">2. 服务内容</h3>
+                <p class="mt-2">2.1 币联CoinLink是一个为数字资产投资者提供AI量化交易策略托管服务的平台。</p>
+            </div>
+        </div>
+
+        <!-- 联系我们 -->
+        <div id="contact-us-modal"
+            class="hidden fixed inset-0 z-50 bg-gray-900 bg-opacity-50 flex items-end justify-center">
+            <div class="bg-white rounded-t-2xl w-full p-4 transform transition-transform duration-300 translate-y-full"
+                id="contact-us-modal-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">联系我们</h2>
+                    <button onclick="closeContactUsModal()"><i data-lucide="x"
+                            class="h-6 w-6 text-gray-400"></i></button>
+                </div>
+                <ul class="space-y-4 text-sm text-gray-700">
+                    <li>
+                        <p class="font-semibold text-gray-500 mb-1">客服邮箱</p><a href="mailto:support@coinlink.com"
+                            class="flex items-center"><i data-lucide="mail"
+                                class="h-5 w-5 mr-3 text-blue-500"></i><span>support@coinlink.com</span></a>
+                    </li>
+                    <li>
+                        <p class="font-semibold text-gray-500 mb-1">商务合作</p><a href="mailto:business@coinlink.com"
+                            class="flex items-center"><i data-lucide="briefcase"
+                                class="h-5 w-5 mr-3 text-blue-500"></i><span>business@coinlink.com</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <nav id="bottom-nav" class="bottom-nav hidden">
+            <div id="nav-assets" class="nav-item" onclick="navigate('assets')"><i
+                    data-lucide="wallet"></i><span>资产</span></div>
+            <div id="nav-traders" class="nav-item" onclick="navigate('traders')"><i
+                    data-lucide="users"></i><span>操盘手</span></div>
+            <div id="nav-notifications" class="nav-item" onclick="navigate('notifications')"><i
+                    data-lucide="bell"></i><span>消息</span></div>
+            <div id="nav-profile" class="nav-item" onclick="navigate('profile')"><i
+                    data-lucide="user-circle"></i><span>我的</span></div>
+        </nav>
     </div>
 
-    <!-- 交易所API绑定页 -->
-    <div id="screen-api-binding" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>交易所账户绑定</h1></div>
-        <div class="main-content p-4 space-y-4">
-            <div id="api-binding-list-container" class="space-y-3"></div>
-            <button onclick="showSubScreen('screen-api-binding-form')" class="w-full flex items-center justify-center py-3 px-4 border-2 border-dashed border-gray-300 rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-50">
-                <i data-lucide="plus" class="h-5 w-5 mr-2"></i>
-                添加新账户绑定
-            </button>
-        </div>
-    </div>
-    
-    <!-- 交易所API绑定表单页 -->
-    <div id="screen-api-binding-form" class="screen hidden">
-        <div class="page-header"><div class="back-button" onclick="showApiBindingPage()"><i data-lucide="arrow-left"></i></div><h1>绑定新账户</h1></div>
-        <div class="main-content with-action-btn p-6 space-y-6">
-            <div><label class="text-sm font-medium text-gray-700">选择交易所</label><select class="mt-2 w-full p-3 border border-gray-300 rounded-lg bg-white"><option>Binance (币安)</option><option>OKX (欧易)</option><option>Bybit</option></select></div>
-            <div><label class="text-sm font-medium text-gray-700">API Key</label><input type="text" class="mt-2 w-full p-3 border border-gray-300 rounded-lg" placeholder="请输入 API Key"></div>
-            <div><label class="text-sm font-medium text-gray-700">Secret Key</label><input type="password" class="mt-2 w-full p-3 border border-gray-300 rounded-lg" placeholder="请输入 Secret Key"></div>
-            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4"><div class="flex"><div class="flex-shrink-0"><i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-400"></i></div><div class="ml-3"><p class="text-sm text-yellow-700">请确保 API Key 仅开启 <span class="font-bold">读取</span> 和 <span class="font-bold">现货/合约交易</span> 权限。严禁开启提现权限！</p></div></div></div>
-        </div>
-        <div class="action-button-container">
-            <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md" onclick="alert('绑定成功！'); showApiBindingPage();">确认绑定</button>
-        </div>
-    </div>
-
-    <div id="screen-my-trader-detail" class="screen hidden"><div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>我的操盘手</h1></div><div class="main-content p-4"><div class="bg-white p-4 rounded-2xl shadow-sm"><div class="flex items-center mb-4"><img src="https://placehold.co/64x64/16A34A/FFFFFF?text=A" class="rounded-full" alt="Trader Avatar"><div class="ml-4 flex-grow"><p class="font-bold text-xl">Alpha Trader</p><span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full mt-1 inline-block">稳健型</span></div><button class="text-sm text-red-500">申请解约</button></div><div class="grid grid-cols-2 gap-4 text-center py-4 border-y"><div><p class="text-sm text-gray-500">委托金额</p><p class="font-semibold text-lg">50,000 USDT</p></div><div><p class="text-sm text-gray-500">当前收益</p><p class="font-semibold text-green-600 text-lg">+1,842.55</p></div></div></div></div></div>
-    <div id="screen-my-contracts" class="screen hidden"><div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>我的合同</h1></div><div class="main-content p-4"><div class="bg-white p-4 rounded-xl shadow-sm cursor-pointer hover:shadow-md"><div class="flex justify-between items-center"><p class="font-semibold">与 Alpha Trader 的委托合同</p><span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">生效中</span></div><p class="text-xs text-gray-500 mt-2">委托金额: 50,000 USDT</p><p class="text-xs text-gray-500 mt-1">生效日期: 2025-08-12</p></div></div></div>
-    <div id="screen-my-assessment-result" class="screen hidden"><div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>我的测评</h1></div><div class="main-content p-8 flex flex-col items-center text-center justify-center"><i data-lucide="award" class="h-24 w-24 text-blue-500 mx-auto"></i><p class="text-base text-gray-500 mt-10">您的当前风险评级为</p><h2 class="text-4xl font-bold text-blue-600 mt-2">B型 (平衡型)</h2><p class="mt-6 max-w-sm mx-auto leading-relaxed text-gray-600">您愿意在承担中等风险的前提下，寻求资产的长期稳定增值，对市场的短期波动有一定容忍度。</p><p class="text-xs text-gray-400 mt-8">上次测评时间: 2025-08-12</p></div><div class="action-button-container p-4"><button class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md" onclick="showSubScreen('screen-assessment')">重新测评</button></div></div>
-    <div id="screen-calculator" class="screen hidden"><div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>投资收益测算</h1></div><div class="main-content p-4"><div id="standalone-calculator-container"></div></div></div>
-    <div id="screen-settings" class="screen hidden"><div class="page-header"><div class="back-button" onclick="navigate('profile')"><i data-lucide="arrow-left"></i></div><h1>设置</h1></div><div class="main-content p-4"><div class="bg-white rounded-2xl shadow-sm overflow-hidden"><ul class="divide-y divide-gray-200"><li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"><div class="flex items-center"><i data-lucide="lock" class="h-5 w-5 text-gray-500 mr-3"></i><span>修改密码</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li><li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"><div class="flex items-center"><i data-lucide="shield" class="h-5 w-5 text-gray-500 mr-3"></i><span>隐私政策</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li><li class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50"><div class="flex items-center"><i data-lucide="info" class="h-5 w-5 text-gray-500 mr-3"></i><span>关于我们</span></div><i data-lucide="chevron-right" class="h-5 w-5 text-gray-400"></i></li></ul></div></div></div>
-    
-    <!-- 底部导航栏 -->
-    <nav id="bottom-nav" class="bottom-nav hidden">
-        <div id="nav-assets" class="nav-item" onclick="navigate('assets')"><i data-lucide="wallet"></i><span>资产</span></div>
-        <div id="nav-traders" class="nav-item" onclick="navigate('traders')"><i data-lucide="users"></i><span>操盘手</span></div>
-        <div id="nav-notifications" class="nav-item" onclick="navigate('notifications')"><i data-lucide="bell"></i><span>消息</span></div>
-        <div id="nav-profile" class="nav-item" onclick="navigate('profile')"><i data-lucide="user-circle"></i><span>我的</span></div>
-    </nav>
-</div>
-
-<!-- 核心JavaScript逻辑 (只为新功能增加独立函数) -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        lucide.createIcons();
-        const allScreens = document.querySelectorAll('.screen');
-        const loginButton = document.getElementById('login-button');
-        const navBar = document.getElementById('bottom-nav');
-        const navItems = document.querySelectorAll('.nav-item');
-
-        const appState = {
-            accounts: [
-                { id: 'binance', name: '币安', logo: 'https://placehold.co/40x40/F7931A/FFFFFF?text=B', bound: true, balance: 82109.12 },
-                { id: 'okx', name: '欧易 OKX', logo: 'https://placehold.co/40x40/222222/FFFFFF?text=O', bound: true, balance: 43733.43 },
-                { id: 'bybit', name: 'Bybit', logo: 'https://placehold.co/40x40/000000/FFFFFF?text=BY', bound: false, balance: 0 },
-            ]
-        };
-
-        function showScreen(screenId, isMainPage = false) {
-            allScreens.forEach(s => s.classList.add('hidden'));
-            const targetScreen = document.getElementById(screenId);
-            if (targetScreen) {
-                targetScreen.classList.remove('hidden');
-            } else {
-                console.error(`严重错误: 找不到ID为 "${screenId}" 的屏幕。`);
-                showScreen('screen-login'); return;
-            }
-            navBar.classList.toggle('hidden', !isMainPage);
+    <!-- 核心JavaScript逻辑 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-        }
-        
-        // **新增功能**: 操盘手详情页Tab切换逻辑
-        window.switchTraderDetailTab = (activeTab) => {
-            const tabs = ['overview', 'portfolio', 'stats'];
-            tabs.forEach(tab => {
-                document.getElementById(`tab-btn-${tab}`).classList.remove('active');
-                document.getElementById(`tab-panel-${tab}`).classList.add('hidden');
-            });
-            document.getElementById(`tab-btn-${activeTab}`).classList.add('active');
-            document.getElementById(`tab-panel-${activeTab}`).classList.remove('hidden');
-        };
+            const allScreens = document.querySelectorAll('.screen');
+            const loginButton = document.getElementById('login-button');
+            const navBar = document.getElementById('bottom-nav');
+            const navItems = document.querySelectorAll('.nav-item');
 
-        window.navigate = (pageName) => {
-            const screenId = `screen-${pageName}`;
-            showScreen(screenId, true);
-            navItems.forEach(item => item.classList.toggle('active', item.id === `nav-${pageName}`));
-            if (pageName === 'traders') window.filterTraders('all');
-        };
+            const appState = {
+                accounts: [
+                    { id: 'binance', name: '币安账户01', logo: 'https://placehold.co/40x40/F7931A/FFFFFF?text=B', bound: true, balance: 82109.12 },
+                    { id: 'okx', name: '欧易账户01', logo: 'https://placehold.co/40x40/222222/FFFFFF?text=O', bound: true, balance: 43733.43 },
+                    { id: 'okx_new', name: '欧易账户02', logo: 'https://placehold.co/40x40/222222/FFFFFF?text=O', bound: false, balance: 0 },
+                ]
+            };
 
-        window.showSubScreen = (screenId) => { showScreen(screenId, false); };
-        
-        window.renderApiBindingPage = () => {
-            const container = document.getElementById('api-binding-list-container');
-            container.innerHTML = '';
-            appState.accounts.forEach(acc => {
-                const isBound = acc.bound;
-                const balanceFormatted = acc.balance.toLocaleString('en-US', { style: 'decimal', minimumFractionDigits: 2 });
-                const itemHTML = `
-                    <div class="bg-white p-4 rounded-xl shadow-sm flex items-center">
-                        <img src="${acc.logo}" class="rounded-full" alt="${acc.name} Logo">
-                        <div class="ml-4 flex-grow">
-                            <p class="font-semibold">${acc.name}</p>
-                            ${isBound 
-                                ? `<p class="text-xs text-gray-500 mt-1">余额: <span class="font-mono">${balanceFormatted}</span> USDT</p>` 
-                                : `<p class="text-xs text-gray-500">未绑定</p>`
-                            }
-                        </div>
-                        ${isBound 
-                            ? `<button class="text-sm font-medium text-red-500 hover:text-red-700">解绑</button>`
-                            : `<button onclick="showSubScreen('screen-api-binding-form')" class="text-sm font-medium text-blue-600 hover:text-blue-700">去绑定</button>`
-                        }
-                    </div>
-                `;
-                container.innerHTML += itemHTML;
-            });
-        };
-        
-        window.showApiBindingPage = () => {
-            renderApiBindingPage();
-            showSubScreen('screen-api-binding');
-        };
-
-        window.initializeOrderPage = () => {
-            const select = document.getElementById('order-account-select');
-            const balanceDisplay = document.getElementById('order-available-balance');
-            select.innerHTML = ''; 
-
-            const boundAccounts = appState.accounts.filter(acc => acc.bound);
-
-            if (boundAccounts.length === 0) {
-                select.innerHTML = `<option disabled>无可用已绑定账户</option>`;
-                balanceDisplay.textContent = `可用余额: 0.00 USDT`;
-                return;
+            function showScreen(screenId, isMainPage = false) {
+                allScreens.forEach(s => s.classList.add('hidden'));
+                const targetScreen = document.getElementById(screenId);
+                if (targetScreen) {
+                    targetScreen.classList.remove('hidden');
+                } else {
+                    console.error(`严重错误: 找不到ID为 "${screenId}" 的屏幕。`);
+                    showScreen('screen-login'); return;
+                }
+                navBar.classList.toggle('hidden', !isMainPage);
+                lucide.createIcons();
             }
 
-            boundAccounts.forEach(acc => {
-                const option = document.createElement('option');
-                option.value = acc.id;
-                option.textContent = `${acc.name} (${acc.balance.toLocaleString('en-US')} USDT)`;
-                select.appendChild(option);
-            });
+            window.switchTraderDetailTab = (activeTab) => {
+                const tabs = ['overview', 'portfolio', 'stats'];
+                tabs.forEach(tab => {
+                    document.getElementById(`tab-btn-${tab}`).classList.remove('active');
+                    document.getElementById(`tab-panel-${tab}`).classList.add('hidden');
+                });
+                document.getElementById(`tab-btn-${activeTab}`).classList.add('active');
+                document.getElementById(`tab-panel-${activeTab}`).classList.remove('hidden');
+            };
 
-            const updateBalance = () => {
-                const selectedAccountId = select.value;
-                const selectedAccount = appState.accounts.find(acc => acc.id === selectedAccountId);
-                if(selectedAccount){
-                    balanceDisplay.textContent = `可用余额: ${selectedAccount.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT`;
+            window.navigate = (pageName) => {
+                const screenId = `screen-${pageName}`;
+                showScreen(screenId, true);
+                navItems.forEach(item => item.classList.toggle('active', item.id === `nav-${pageName}`));
+                if (pageName === 'traders') window.filterTraders('all');
+            };
+
+            window.showSubScreen = (screenId) => { showScreen(screenId, false); };
+
+            window.showMyContractsPage = () => {
+                const allContracts = [
+                    { id: 'C-202508-AT01', traderName: 'Alpha Trader', amount: 50000, applicationDate: '2025-08-10', startDate: '2025-08-12', status: 'active', endDate: '2025-09-12' },
+                    { id: 'C-202507-DM01', traderName: 'Delta Moderate', amount: 75000, applicationDate: '2025-07-20', startDate: '2025-07-22', status: 'active', endDate: '2025-08-22' },
+                    { id: 'C-202508-SG01', traderName: 'Stable Growth', amount: 80000, applicationDate: '2025-08-15', startDate: null, status: 'pending', endDate: null },
+                    { id: 'C-202508-BQ01', traderName: 'Beta Quant', amount: 65000, applicationDate: '2025-08-20', startDate: null, status: 'pending', endDate: null },
+                    { id: 'C-202507-DM02', traderName: 'Delta Moderate', amount: 120000, applicationDate: '2025-07-01', startDate: '2025-07-03', status: 'ended', endDate: '2025-08-03' },
+                    { id: 'C-202505-AT02', traderName: 'Alpha Trader', amount: 30000, applicationDate: '2025-05-01', startDate: '2025-05-02', status: 'ended', endDate: '2025-06-02' },
+                    { id: 'C-202508-BQ02', traderName: 'Beta Quant', amount: 250000, applicationDate: '2025-08-18', startDate: null, status: 'rejected', endDate: null, reason: '风险评级不符' },
+                ];
+
+                const container = document.getElementById('contracts-list-container');
+                const tabs = document.querySelectorAll('#contract-tabs .tab-button');
+                let currentFilter = 'active';
+
+                const renderContracts = () => {
+                    container.innerHTML = '';
+                    const filteredContracts = allContracts.filter(c => c.status === currentFilter);
+
+                    if (filteredContracts.length === 0) {
+                        container.innerHTML = `<div class="text-center text-gray-500 mt-16"><i data-lucide="file-x" class="mx-auto h-12 w-12 text-gray-400"></i><p class="mt-2 text-sm">暂无相关合同</p></div>`;
+                        lucide.createIcons();
+                        return;
+                    }
+
+                    const statusMap = {
+                        active: { text: '生效中', class: 'bg-purple-100 text-purple-800' },
+                        pending: { text: '审核中', class: 'bg-yellow-100 text-yellow-800' },
+                        ended: { text: '已结束', class: 'bg-gray-200 text-gray-800' },
+                        rejected: { text: '已拒绝', class: 'bg-red-100 text-red-800' }
+                    };
+
+                    filteredContracts.forEach(contract => {
+                        const statusInfo = statusMap[contract.status];
+                        const cardHTML = `
+                        <div class="bg-white p-4 rounded-xl shadow-sm cursor-pointer hover:shadow-md transition-shadow" onclick="showContractDetail('${contract.id}')">
+                            <div class="flex justify-between items-center">
+                                <p class="font-semibold text-gray-800">与 ${contract.traderName} 的委托合同</p>
+                                <span class="text-xs font-medium ${statusInfo.class} px-2 py-1 rounded-full">${statusInfo.text}</span>
+                            </div>
+                            <div class="mt-2 pt-2 border-t border-gray-100 text-xs text-gray-500 space-y-1">
+                                <p>委托金额: <span class="font-mono font-medium text-gray-700">${contract.amount.toLocaleString()} USDT</span></p>
+                                <p>申请日期: ${contract.applicationDate}</p>
+                                ${contract.status === 'rejected' ? `<p>驳回原因: <span class="text-red-600">${contract.reason}</span></p>` : `<p>生效日期: ${contract.startDate || '---'}</p>`}
+                            </div>
+                        </div>`;
+                        container.innerHTML += cardHTML;
+                    });
+                };
+
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        currentFilter = tab.getAttribute('data-status');
+                        renderContracts();
+                    });
+                });
+
+                const initialTab = document.querySelector('#contract-tabs .tab-button[data-status="active"]');
+                if (initialTab) initialTab.click();
+                else renderContracts();
+
+                showSubScreen('screen-my-contracts');
+            };
+
+            window.showContractDetail = (contractId) => {
+                const allContracts = [
+                    { id: 'C-202508-AT01', traderName: 'Alpha Trader', amount: 50000, applicationDate: '2025-08-10', startDate: '2025-08-12', status: 'active', endDate: '2025-09-12' },
+                    { id: 'C-202507-DM01', traderName: 'Delta Moderate', amount: 75000, applicationDate: '2025-07-20', startDate: '2025-07-22', status: 'active', endDate: '2025-08-22' },
+                    { id: 'C-202508-SG01', traderName: 'Stable Growth', amount: 80000, applicationDate: '2025-08-15', startDate: null, status: 'pending', endDate: null },
+                    { id: 'C-202508-BQ01', traderName: 'Beta Quant', amount: 65000, applicationDate: '2025-08-20', startDate: null, status: 'pending', endDate: null },
+                    { id: 'C-202507-DM02', traderName: 'Delta Moderate', amount: 120000, applicationDate: '2025-07-01', startDate: '2025-07-03', status: 'ended', endDate: '2025-08-03' },
+                    { id: 'C-202505-AT02', traderName: 'Alpha Trader', amount: 30000, applicationDate: '2025-05-01', startDate: '2025-05-02', status: 'ended', endDate: '2025-06-02' },
+                    { id: 'C-202508-BQ02', traderName: 'Beta Quant', amount: 250000, applicationDate: '2025-08-18', startDate: null, status: 'rejected', endDate: null, reason: '风险评级不符' },
+                ];
+                const contract = allContracts.find(c => c.id === contractId);
+                if (!contract) { alert("合同未找到!"); return; }
+
+                const statusMap = {
+                    active: { text: '生效中', class: 'bg-purple-100 text-purple-800' },
+                    pending: { text: '审核中', class: 'bg-yellow-100 text-yellow-800' },
+                    ended: { text: '已结束', class: 'bg-gray-200 text-gray-800' },
+                    rejected: { text: '已拒绝', class: 'bg-red-100 text-red-800' }
+                };
+                const statusInfo = statusMap[contract.status];
+
+                document.getElementById('contract-id').textContent = contract.id;
+                document.getElementById('contract-trader').textContent = contract.traderName;
+                document.getElementById('contract-amount').textContent = `${contract.amount.toLocaleString()} USDT`;
+                document.getElementById('contract-start-date').textContent = contract.startDate || '---';
+                document.getElementById('contract-end-date').textContent = contract.endDate || '---';
+                const statusEl = document.getElementById('contract-status');
+                statusEl.textContent = statusInfo.text;
+                statusEl.className = `text-xs font-medium ${statusInfo.class} px-2 py-1 rounded-full`;
+
+                showSubScreen('screen-contract-detail');
+            };
+
+            window.renderApiBindingPage = () => {
+                const container = document.getElementById('api-binding-list-container');
+                container.innerHTML = '';
+                appState.accounts.forEach(acc => {
+                    const isBound = acc.bound;
+                    const balanceFormatted = acc.balance.toLocaleString('en-US', { style: 'decimal', minimumFractionDigits: 2 });
+                    const itemHTML = `<div class="bg-white p-4 rounded-xl shadow-sm flex items-center"><img src="${acc.logo}" class="rounded-full" alt="${acc.name} Logo"><div class="ml-4 flex-grow"><p class="font-semibold">${acc.name}</p>${isBound ? `<p class="text-xs text-gray-500 mt-1">余额: <span class="font-mono">${balanceFormatted}</span> USDT</p>` : `<p class="text-xs text-gray-500">未绑定</p>`}</div>${isBound ? `<button class="text-sm font-medium text-red-500 hover:text-red-700">解绑</button>` : `<button onclick="showSubScreen('screen-api-binding-form')" class="text-sm font-medium text-blue-600 hover:text-blue-700">去绑定</button>`}</div>`;
+                    container.innerHTML += itemHTML;
+                });
+            };
+
+            window.showApiBindingPage = () => { renderApiBindingPage(); showSubScreen('screen-api-binding'); };
+
+            window.initializeOrderPage = () => {
+                const select = document.getElementById('order-account-select');
+                const balanceDisplay = document.getElementById('order-available-balance');
+                select.innerHTML = '';
+                const boundAccounts = appState.accounts.filter(acc => acc.bound);
+                if (boundAccounts.length === 0) {
+                    select.innerHTML = `<option disabled selected>无可用已绑定账户</option>`;
+                    balanceDisplay.textContent = `可用余额: 0.00 USDT`;
+                } else {
+                    boundAccounts.forEach(acc => {
+                        const option = document.createElement('option');
+                        option.value = acc.id;
+                        option.textContent = `${acc.name} (${acc.balance.toLocaleString('en-US')} USDT)`;
+                        select.appendChild(option);
+                    });
+                }
+                select.innerHTML += `<option value="add_new_account" class="text-blue-600 font-semibold border-t mt-2 pt-2">» 新增委托账户...</option>`;
+                const updateAccountBalance = () => {
+                    const selectedAccountId = select.value;
+                    const selectedAccount = appState.accounts.find(acc => acc.id === selectedAccountId);
+                    if (selectedAccount) balanceDisplay.textContent = `可用余额: ${selectedAccount.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT`;
+                };
+                select.addEventListener('change', () => { if (select.value === 'add_new_account') { appState.returnTo = 'screen-order'; showApiBindingPage(); } else { updateAccountBalance(); } });
+                updateAccountBalance();
+            };
+
+            window.submitAssessment = () => {
+                showSubScreen('screen-assessment-result');
+                const calcContainer = document.getElementById('assessment-calculator-container');
+                if (!calcContainer.querySelector('.calculator-instance')) {
+                    const template = document.getElementById('calculator-template');
+                    const calculatorNode = template.content.cloneNode(true);
+                    calcContainer.appendChild(calculatorNode);
+                    const newCalculator = calcContainer.querySelector('.calculator-instance');
+                    initializeCalculator(newCalculator);
+                    newCalculator.querySelector('.investment-amount-input').dispatchEvent(new Event('input'));
                 }
             };
-            
-            select.addEventListener('change', updateBalance);
-            updateBalance();
-        };
 
-        window.submitAssessment = () => {
-            showSubScreen('screen-assessment-result');
-            const calcContainer = document.getElementById('assessment-calculator-container');
-            if (!calcContainer.querySelector('.calculator-instance')) {
-                const template = document.getElementById('calculator-template');
-                const calculatorNode = template.content.cloneNode(true);
-                calcContainer.appendChild(calculatorNode);
-                const newCalculator = calcContainer.querySelector('.calculator-instance');
-                initializeCalculator(newCalculator);
-                newCalculator.querySelector('.investment-amount-input').dispatchEvent(new Event('input'));
+            window.startKycFlow = () => { window.resetKycState(); showSubScreen('screen-kyc'); };
+            window.completeLivenessCheck = () => {
+                const livenessBtn = document.getElementById('liveness-btn'); livenessBtn.disabled = true; livenessBtn.textContent = '识别中...';
+                const instruction = document.getElementById('liveness-instruction'); instruction.textContent = "请眨眼...";
+                setTimeout(() => { instruction.textContent = "请张嘴..."; }, 1500);
+                setTimeout(() => {
+                    instruction.textContent = "验证成功"; instruction.className = 'text-center text-green-600 font-semibold mt-4 h-6';
+                    document.getElementById('kyc-step-1-liveness').classList.add('hidden'); document.getElementById('kyc-step-2-info').classList.remove('hidden');
+                    livenessBtn.classList.add('hidden'); document.getElementById('kyc-submit-btn').classList.remove('hidden');
+                    livenessBtn.disabled = false; livenessBtn.textContent = '开始识别';
+                }, 3000);
+            };
+            window.submitKyc = () => { showSubScreen('screen-order'); initializeOrderPage(); };
+            window.showContractPreview = () => { showSubScreen('screen-contract-preview'); };
+            window.confirmAndSignContract = () => { const signatureInput = document.getElementById('signature-input'); if (signatureInput.value.trim() === '') { alert('请在签名处输入您的姓名！'); return; } alert('合同签署成功！委托已生效。'); navigate('assets'); };
+            window.showCalculatorScreen = () => {
+                showSubScreen('screen-calculator');
+                const calcContainer = document.getElementById('standalone-calculator-container');
+                if (!calcContainer.querySelector('.calculator-instance')) {
+                    const template = document.getElementById('calculator-template');
+                    const calculatorNode = template.content.cloneNode(true);
+                    calcContainer.appendChild(calculatorNode);
+                    const newCalculator = calcContainer.querySelector('.calculator-instance');
+                    initializeCalculator(newCalculator);
+                    newCalculator.querySelector('.investment-amount-input').dispatchEvent(new Event('input'));
+                }
+            };
+            function initializeCalculator(calculatorElement) {
+                const amountInput = calculatorElement.querySelector('.investment-amount-input'), cSlider = calculatorElement.querySelector('.conservative-ratio-slider'), bSlider = calculatorElement.querySelector('.balanced-ratio-slider'), aSlider = calculatorElement.querySelector('.aggressive-ratio-slider'), cValue = calculatorElement.querySelector('.conservative-value-display'), bValue = calculatorElement.querySelector('.balanced-value-display'), aValue = calculatorElement.querySelector('.aggressive-value-display'), estReturn = calculatorElement.querySelector('.estimated-return-display'), userProfit = calculatorElement.querySelector('.user-profit-display'), platProfit = calculatorElement.querySelector('.platform-profit-display'), annRate = calculatorElement.querySelector('.annualized-rate-display');
+                const calculateReturns = () => { const amount = parseFloat(amountInput.value) || 0, cRatio = parseFloat(cSlider.value) / 100, bRatio = parseFloat(bSlider.value) / 100, aRatio = parseFloat(aSlider.value) / 100, cReturnRate = 0.15, bReturnRate = 0.40, aReturnRate = 0.80, totalReturn = amount * (cRatio * cReturnRate + bRatio * bReturnRate + aRatio * aReturnRate), userShare = totalReturn * 0.7, platformShare = totalReturn * 0.3, finalRate = (userShare / amount) * 100 || 0; estReturn.textContent = `${totalReturn.toFixed(2)} USDT`; userProfit.textContent = `${userShare.toFixed(2)} USDT`; platProfit.textContent = `${platformShare.toFixed(2)} USDT`; annRate.textContent = `${finalRate.toFixed(1)}%`; };
+                const updateSliderDisplay = (s, d) => { d.textContent = `${s.value}%`; };
+                [amountInput, cSlider, bSlider, aSlider].forEach(i => { i.addEventListener('input', calculateReturns); });
+                cSlider.addEventListener('input', () => updateSliderDisplay(cSlider, cValue)); bSlider.addEventListener('input', () => updateSliderDisplay(bSlider, bValue)); aSlider.addEventListener('input', () => updateSliderDisplay(aSlider, aValue));
             }
-        };
-        
-        window.startKycFlow = () => { window.resetKycState(); showSubScreen('screen-kyc'); };
-
-        window.completeLivenessCheck = () => {
-            const livenessBtn = document.getElementById('liveness-btn');
-            livenessBtn.disabled = true;
-            livenessBtn.textContent = '识别中...';
-            const instruction = document.getElementById('liveness-instruction');
-            instruction.textContent = "请眨眼...";
-            setTimeout(() => { instruction.textContent = "请张嘴..."; }, 1500);
-            setTimeout(() => {
-                instruction.textContent = "验证成功";
-                instruction.className = 'text-center text-green-600 font-semibold mt-4 h-6';
-                document.getElementById('kyc-step-1-liveness').classList.add('hidden');
-                document.getElementById('kyc-step-2-info').classList.remove('hidden');
-                livenessBtn.classList.add('hidden');
-                document.getElementById('kyc-submit-btn').classList.remove('hidden');
-                livenessBtn.disabled = false;
-                livenessBtn.textContent = '开始识别';
-            }, 3000);
-        };
-        
-        window.submitKyc = () => {
-            showSubScreen('screen-order');
-            initializeOrderPage(); 
-        };
-        
-        window.showContractPreview = () => { showSubScreen('screen-contract-preview'); };
-
-        window.confirmAndSignContract = () => {
-            const signatureInput = document.getElementById('signature-input');
-            if (signatureInput.value.trim() === '') {
-                alert('请在签名处输入您的姓名！');
-                return;
-            }
-            alert('合同签署成功！委托已生效。');
-            navigate('assets');
-        };
-
-        window.showCalculatorScreen = () => {
-            showSubScreen('screen-calculator');
-            const calcContainer = document.getElementById('standalone-calculator-container');
-            if (!calcContainer.querySelector('.calculator-instance')) {
-                const template = document.getElementById('calculator-template');
-                const calculatorNode = template.content.cloneNode(true);
-                calcContainer.appendChild(calculatorNode);
-                const newCalculator = calcContainer.querySelector('.calculator-instance');
-                initializeCalculator(newCalculator);
-                newCalculator.querySelector('.investment-amount-input').dispatchEvent(new Event('input'));
-            }
-        };
-
-        function initializeCalculator(calculatorElement) {
-            const amountInput = calculatorElement.querySelector('.investment-amount-input');
-            const cSlider = calculatorElement.querySelector('.conservative-ratio-slider');
-            const bSlider = calculatorElement.querySelector('.balanced-ratio-slider');
-            const aSlider = calculatorElement.querySelector('.aggressive-ratio-slider');
-            const cValue = calculatorElement.querySelector('.conservative-value-display');
-            const bValue = calculatorElement.querySelector('.balanced-value-display');
-            const aValue = calculatorElement.querySelector('.aggressive-value-display');
-            const estReturn = calculatorElement.querySelector('.estimated-return-display');
-            const userProfit = calculatorElement.querySelector('.user-profit-display');
-            const platProfit = calculatorElement.querySelector('.platform-profit-display');
-            const annRate = calculatorElement.querySelector('.annualized-rate-display');
-
-            const calculateReturns = () => {
-                const amount = parseFloat(amountInput.value) || 0;
-                const cRatio = parseFloat(cSlider.value) / 100;
-                const bRatio = parseFloat(bSlider.value) / 100;
-                const aRatio = parseFloat(aSlider.value) / 100;
-                const cReturnRate = 0.15, bReturnRate = 0.40, aReturnRate = 0.80;
-                const totalReturn = amount * (cRatio * cReturnRate + bRatio * bReturnRate + aRatio * aReturnRate);
-                const userShare = totalReturn * 0.7;
-                const platformShare = totalReturn * 0.3;
-                const finalRate = (userShare / amount) * 100 || 0;
-                estReturn.textContent = `${totalReturn.toFixed(2)} USDT`;
-                userProfit.textContent = `${userShare.toFixed(2)} USDT`;
-                platProfit.textContent = `${platformShare.toFixed(2)} USDT`;
-                annRate.textContent = `${finalRate.toFixed(1)}%`;
+            window.logout = () => { if (confirm("您确定要退出登录吗？")) { showScreen('screen-login'); } };
+            window.filterTraders = (filter) => {
+                document.querySelectorAll('.trader-card').forEach(card => card.classList.toggle('hidden', !(filter === 'all' || card.classList.contains(filter))));
+                document.querySelectorAll('.filter-btn').forEach(btn => { btn.classList.toggle('bg-blue-600', btn.dataset.filter === filter); btn.classList.toggle('text-white', btn.dataset.filter === filter); btn.classList.toggle('text-gray-600', btn.dataset.filter !== filter); });
+            };
+            window.simulateUpload = (elementId) => { document.getElementById(elementId).innerHTML = `<div class="flex flex-col items-center justify-center h-full w-full"><i data-lucide="check-circle" class="h-10 w-10 text-green-500"></i><p class="text-sm font-semibold text-green-600 mt-2">上传成功</p></div>`; lucide.createIcons(); };
+            window.resetKycState = () => {
+                document.getElementById('kyc-step-1-liveness').classList.remove('hidden'); document.getElementById('kyc-step-2-info').classList.add('hidden');
+                document.getElementById('liveness-btn').classList.remove('hidden'); document.getElementById('kyc-submit-btn').classList.add('hidden');
+                document.getElementById('liveness-instruction').textContent = "请将面部置于框内"; document.getElementById('liveness-instruction').className = 'text-center text-blue-600 font-semibold mt-4 h-6';
+                const resetUploadHTML = (text) => `<i data-lucide="camera" class="h-8 w-8 text-gray-400"></i><p class="text-xs text-gray-500 mt-2">点击上传${text}</p>`;
+                document.getElementById('id-front-upload').innerHTML = resetUploadHTML('人像面'); document.getElementById('id-back-upload').innerHTML = resetUploadHTML('国徽面'); lucide.createIcons();
+            };
+            window.copyAddress = (address, buttonElement) => {
+                navigator.clipboard.writeText(address).then(() => {
+                    const originalIcon = buttonElement.innerHTML;
+                    buttonElement.innerHTML = `<i data-lucide="check" class="h-4 w-4 text-green-600"></i><span class="sr-only">已复制</span>`; lucide.createIcons();
+                    setTimeout(() => { buttonElement.innerHTML = originalIcon; lucide.createIcons(); }, 2000);
+                }).catch(err => { console.error('复制失败: ', err); alert('复制失败，请手动复制。'); });
             };
 
-            const updateSliderDisplay = (s, d) => { d.textContent = `${s.value}%`; };
-            [amountInput, cSlider, bSlider, aSlider].forEach(i => { i.addEventListener('input', calculateReturns); });
-            cSlider.addEventListener('input', () => updateSliderDisplay(cSlider, cValue));
-            bSlider.addEventListener('input', () => updateSliderDisplay(bSlider, bValue));
-            aSlider.addEventListener('input', () => updateSliderDisplay(aSlider, aValue));
-        }
+            // 设置模块相关函数 (已恢复)
+            window.showContactUsModal = () => {
+                const modal = document.getElementById('contact-us-modal');
+                const content = document.getElementById('contact-us-modal-content');
+                modal.classList.remove('hidden');
+                setTimeout(() => { content.classList.remove('translate-y-full'); }, 10);
+            };
+            window.closeContactUsModal = () => {
+                const modal = document.getElementById('contact-us-modal');
+                const content = document.getElementById('contact-us-modal-content');
+                content.classList.add('translate-y-full');
+                setTimeout(() => { modal.classList.add('hidden'); }, 300);
+            };
 
-        window.logout = () => { if(confirm("您确定要退出登录吗？")) { showScreen('screen-login'); } };
-        window.filterTraders = (filter) => {
-            document.querySelectorAll('.trader-card').forEach(card => card.classList.toggle('hidden', !(filter === 'all' || card.classList.contains(filter))));
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.toggle('bg-blue-600', btn.dataset.filter === filter);
-                btn.classList.toggle('text-white', btn.dataset.filter === filter);
-                btn.classList.toggle('text-gray-600', btn.dataset.filter !== filter);
-            });
-        };
-        window.simulateUpload = (elementId) => {
-            document.getElementById(elementId).innerHTML = `<div class="flex flex-col items-center justify-center h-full w-full"><i data-lucide="check-circle" class="h-10 w-10 text-green-500"></i><p class="text-sm font-semibold text-green-600 mt-2">上传成功</p></div>`;
-            lucide.createIcons();
-        };
-        window.resetKycState = () => {
-            document.getElementById('kyc-step-1-liveness').classList.remove('hidden');
-            document.getElementById('kyc-step-2-info').classList.add('hidden');
-            document.getElementById('liveness-btn').classList.remove('hidden');
-            document.getElementById('kyc-submit-btn').classList.add('hidden');
-            document.getElementById('liveness-instruction').textContent = "请将面部置于框内";
-            document.getElementById('liveness-instruction').className = 'text-center text-blue-600 font-semibold mt-4 h-6';
-            const resetUploadHTML = (text) => `<i data-lucide="camera" class="h-8 w-8 text-gray-400"></i><p class="text-xs text-gray-500 mt-2">点击上传${text}</p>`;
-            document.getElementById('id-front-upload').innerHTML = resetUploadHTML('人像面');
-            document.getElementById('id-back-upload').innerHTML = resetUploadHTML('国徽面');
-            lucide.createIcons();
-        };
-
-        loginButton.addEventListener('click', () => { showSubScreen('screen-assessment'); });
-        showScreen('screen-login');
-        document.getElementById('nav-assets').classList.add('active');
-    });
-</script>
+            loginButton.addEventListener('click', () => { showSubScreen('screen-assessment'); });
+            showScreen('screen-login');
+            document.getElementById('nav-assets').classList.add('active');
+        });
+    </script>
 
 </body>
+
 </html>
